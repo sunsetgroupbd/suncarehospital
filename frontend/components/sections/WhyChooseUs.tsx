@@ -27,10 +27,65 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-us"
-      className="py-16 md:py-28 bg-[#0B2518] text-white"
+      className="relative py-16 md:py-28 bg-[#0B2518] text-white overflow-hidden"
       aria-labelledby="why-us-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Decorative dark emerald SVG ambient shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
+        {/* Glowing emerald radial gradients */}
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-brand-green-500/10 rounded-full blur-[100px]" />
+        <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-emerald-400/10 rounded-full blur-[100px]" />
+
+        {/* Decorative Wave Flow Lines */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-10"
+          viewBox="0 0 1440 600"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-100 200 C300 450 700 -50 1100 250 C1300 400 1500 200 1600 150"
+            stroke="rgba(255, 255, 255, 0.4)"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
+          />
+          <path
+            d="M-50 350 C350 150 750 500 1150 200 C1350 50 1550 300 1650 250"
+            stroke="rgba(52, 211, 153, 0.35)"
+            strokeWidth="2"
+          />
+        </svg>
+
+        {/* Subtle geometric dot matrix accent in top-right */}
+        <svg
+          className="absolute top-8 right-8 w-60 h-60 text-white/5"
+          viewBox="0 0 200 200"
+          fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="whyus-dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.5" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#whyus-dots)" />
+        </svg>
+
+        {/* Abstract Healthcare Cross Watermark */}
+        <svg
+          className="absolute -bottom-16 -left-16 w-64 h-64 text-emerald-400/[0.03]"
+          viewBox="0 0 100 100"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M38 10 H62 V38 H90 V62 H62 V90 H38 V62 H10 V38 H38 Z" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-10 md:mb-20 flex flex-col items-center gap-3">
           <SectionTag light>{t.whyUs.tag}</SectionTag>

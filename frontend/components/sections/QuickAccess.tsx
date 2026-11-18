@@ -53,7 +53,8 @@ export default function QuickAccess() {
       aria-label="Quick access medical services"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* 2-column on mobile, 4-column on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {cards.map((card) => {
             const Icon = card.icon;
             return (
@@ -61,25 +62,25 @@ export default function QuickAccess() {
                 key={card.title}
                 href={card.href}
                 className={[
-                  "flex items-center gap-4 p-4 rounded-xl border transition-all duration-150",
+                  "flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-all duration-150 shadow-subtle",
                   "focus:outline-none focus:ring-2 focus:ring-brand-green-500 focus:ring-offset-2",
                   card.bgClass,
                 ].join(" ")}
               >
                 <div
                   className={[
-                    "w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors",
+                    "w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors",
                     card.iconBgClass,
                   ].join(" ")}
                   aria-hidden="true"
                 >
-                  <Icon size={22} />
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-bold leading-tight truncate">
+                <div className="min-w-0 w-full">
+                  <div className="text-xs sm:text-sm font-bold leading-tight truncate">
                     {card.title}
                   </div>
-                  <div className="text-xs opacity-85 leading-tight mt-0.5 truncate">
+                  <div className="text-[11px] sm:text-xs opacity-85 leading-tight mt-0.5 truncate">
                     {card.sub}
                   </div>
                 </div>

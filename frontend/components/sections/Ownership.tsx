@@ -3,7 +3,7 @@
 // Hospital Share & Ownership Investment Section
 // Features Platinum, Gold, Silver, Bronze Packages, At-Cost benefits for 20 nominees, Saf-Kabala deed ownership, and profit sharing.
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   RiShieldCheckFill,
@@ -19,6 +19,8 @@ import {
   RiDoorOpenFill,
   RiDownload2Fill,
   RiFilePdfFill,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
 } from "react-icons/ri";
 import { TbCurrencyTaka } from "react-icons/tb";
 import SectionTag from "@/components/ui/SectionTag";
@@ -31,13 +33,146 @@ export default function Ownership() {
   const ownership = t.ownership;
   const [leafletOpen, setLeafletOpen] = useState(false);
 
+  // Construction progress carousel state for mobile mode (sliding one by one)
+  const [activeProgressSlide, setActiveProgressSlide] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [isProgressPaused, setIsProgressPaused] = useState(false);
+
+  useEffect(() => {
+    if (isProgressPaused) return;
+    const interval = setInterval(() => {
+      setActiveProgressSlide((prev) => (prev + 1) % 3);
+    }, 3800);
+    return () => clearInterval(interval);
+  }, [isProgressPaused]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsProgressPaused(true);
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 35) {
+      // Swiped left -> advance to next slide
+      setActiveProgressSlide((prev) => (prev + 1) % 3);
+    } else if (diff < -35) {
+      // Swiped right -> go to previous slide
+      setActiveProgressSlide((prev) => (prev - 1 + 3) % 3);
+    }
+    setTouchStartX(null);
+    setIsProgressPaused(false);
+  };
+
+  const constructionCards = [
+    {
+      id: "vision",
+      image: "/images/Sun Care Hospital.webp",
+      alt: "Sun Care Hospital 10-Story Architectural Building Vision",
+      badgeIcon: RiBuilding4Fill,
+      badgeText: lang === "bn" ? "পূর্ণাঙ্গ ভবন মডেল" : "Architectural Vision",
+      badgeColor: "text-brand-green-400",
+      isLive: false,
+      title: lang === "bn" ? "১০+ তলা আধুনিক টাওয়ার" : "10+ Story Modern Tower",
+      desc:
+        lang === "bn"
+          ? "আধুনিক কাঁচের ফেসাড, রুফটপ গার্ডেন এবং ১০০+ শয্যা বিশিষ্ট আন্তর্জাতিক মানের হাসপাতাল।"
+          : "Modern glass curtain facade, rooftop canopy, and 100+ hospital beds.",
+      borderClass: "border-gray-200 bg-surface-50",
+    },
+    {
+      id: "entrance",
+      image: "/images/Suncare hospital close view.webp",
+      alt: "Sun Care Hospital Main Entrance and Reception Facade",
+      badgeIcon: RiDoorOpenFill,
+      badgeText: lang === "bn" ? "প্রধান প্রবেশদ্বার" : "Main Entrance",
+      badgeColor: "text-brand-green-400",
+      isLive: false,
+      title: lang === "bn" ? "রিসেপশন ও জরুরি ড্রাইভওয়ে" : "Reception & Driveway",
+      desc:
+        lang === "bn"
+          ? "৪০ ফুট এভিনিউ রোডে সরাসরি অ্যাম্বুলেন্স র‌্যাম্প ও নান্দনিক ড্রাইভওয়ে প্রবেশমুখ।"
+          : "40-ft avenue road access with direct emergency ambulance ramp and grand reception.",
+      borderClass: "border-gray-200 bg-surface-50",
+    },
+    {
+      id: "live",
+      image: "/images/Hospital view.webp",
+      alt: "Sun Care Hospital Live Construction Site at Mohammadpur Dhaka",
+      badgeIcon: null,
+      badgeText: lang === "bn" ? "বাস্তব সাইট ছবি" : "Live Site Photo",
+      badgeColor: "text-amber-400",
+      isLive: true,
+      title: lang === "bn" ? "দৃশ্যমান বাস্তব নির্মাণ অগ্রগতি" : "Physical Construction in Progress",
+      desc:
+        lang === "bn"
+          ? "বসিলা গার্ডেন সিটিতে দ্রুততম গতিতে নিজস্ব ভবনের স্ট্রাকচারাল নির্মাণ সম্পন্ন হচ্ছে।"
+          : "Multi-story reinforced superstructure actively rising on verified hospital land.",
+      borderClass: "border-amber-200 bg-amber-50/30",
+    },
+  ];
+
   return (
     <section
       id="ownership"
       className="py-16 sm:py-20 lg:py-24 bg-surface-50 relative overflow-hidden"
       aria-labelledby="ownership-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Decorative SVG background shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-200/25 rounded-full blur-3xl" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-brand-green-200/20 rounded-full blur-3xl" />
+
+        {/* Modern geometric isometric hexagons */}
+        <svg
+          className="absolute -top-10 -right-10 w-80 h-80 text-brand-green-700/[0.035]"
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.6"
+          aria-hidden="true"
+        >
+          <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" />
+          <polygon points="50,15 80,30 80,70 50,85 20,70 20,30" />
+          <polygon points="50,25 70,35 70,65 50,75 30,65 30,35" />
+        </svg>
+
+        {/* Subtle investment ledger grid accent */}
+        <svg
+          className="absolute bottom-20 left-6 w-64 h-64 text-brand-green-600/[0.04]"
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="ownership-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeWidth="0.8" />
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#ownership-grid)" />
+        </svg>
+
+        {/* Soft wavy line divider */}
+        <svg
+          className="absolute top-1/2 left-0 w-full h-40 text-brand-green-600/[0.025] -translate-y-1/2"
+          viewBox="0 0 1200 120"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeDasharray="6 6"
+          />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <SectionTag className="mx-auto mb-3">
@@ -70,39 +205,27 @@ export default function Ownership() {
 
           {/* Always-Visible Official Membership Packages Flyer Graphic */}
           <div className="mb-10 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-elevated p-3 sm:p-5 max-w-5xl mx-auto">
-            <div
-              onClick={() => setLeafletOpen(true)}
-              className="relative w-full aspect-[1909/824] rounded-xl overflow-hidden bg-gray-50 cursor-pointer group"
-              title={lang === "bn" ? "পূর্ণ স্ক্রিনে দেখতে ক্লিক করুন" : "Click to view full size"}
-            >
+            <div className="relative w-full aspect-[1909/824] rounded-xl overflow-hidden bg-gray-50">
               <Image
                 src="/images/Sun Care Hospital Membership Packages.webp"
                 alt="Sun Care Hospital Official Membership Packages - Platinum, Gold, Silver, Bronze"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1100px"
-                className="object-contain group-hover:scale-[1.01] transition-transform duration-300"
+                className="object-contain"
                 priority
               />
             </div>
-            <div className="mt-3 flex items-center justify-between text-xs text-ink-600 px-1 pt-1 border-t border-gray-100">
+            <div className="mt-3 text-center sm:text-left text-xs text-ink-600 px-1 pt-1 border-t border-gray-100">
               <span className="font-medium">
                 {lang === "bn"
                   ? "সান কেয়ার হাসপাতাল অনুমোদিত মেম্বারশিপ কার্ড ও শেয়ার প্যাকেজসমূহ"
                   : "Official Sun Care Hospital Membership Smart Cards & Share Structure"}
               </span>
-              <button
-                type="button"
-                onClick={() => setLeafletOpen(true)}
-                className="inline-flex items-center gap-1.5 text-brand-green-700 hover:text-brand-green-800 font-semibold cursor-pointer"
-              >
-                <RiEyeLine className="w-3.5 h-3.5" />
-                <span>{lang === "bn" ? "বড় করে দেখুন" : "View Fullscreen"}</span>
-              </button>
             </div>
           </div>
 
-          {/* Package Details Cards - Text & Specifications Only */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Package Details Cards - 2 in a row on mobile, 4 in a row on desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6">
             {ownership.packages.map((pkg) => {
               const isPlatinum = pkg.id === "platinum";
               const isGold = pkg.id === "gold";
@@ -131,76 +254,78 @@ export default function Ownership() {
                 >
                   {/* Top Popular Badge for Platinum */}
                   {isPlatinum && (
-                    <div className="bg-slate-900 text-amber-300 text-[11px] font-bold text-center py-1.5 tracking-wider uppercase border-b border-slate-800">
-                      ★ {lang === "bn" ? "সর্বোচ্চ সুবিধা ও অগ্রাধিকার" : "Most Popular & Complete"}
+                    <div className="bg-slate-900 text-amber-300 text-[10px] sm:text-[11px] font-bold text-center py-1 sm:py-1.5 tracking-wider uppercase border-b border-slate-800">
+                      ★ {lang === "bn" ? "সর্বোচ্চ সুবিধা" : "Most Popular"}
                     </div>
                   )}
 
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
-                    {/* Tier Badge & Space Allocation */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span
-                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${tierBadgeClass}`}
-                      >
-                        {pkg.id}
-                      </span>
-                      <span className="text-xs font-semibold text-brand-green-700 bg-brand-green-50 px-2 py-0.5 rounded">
-                        {pkg.space}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h4 className="text-lg sm:text-xl font-bold text-ink-900 mb-4 leading-snug">
-                      {lang === "bn" ? pkg.nameBn : pkg.name}
-                    </h4>
-
-                    {/* Price and Booking Breakdown */}
-                    <div className="space-y-2 py-3 px-3.5 bg-surface-50 rounded-lg border border-gray-100 text-xs mb-5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-ink-600 font-medium">
-                          {lang === "bn" ? "মূল্য (Price):" : "Total Price:"}
+                  <div className="p-3 sm:p-5 lg:p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      {/* Tier Badge & Space Allocation */}
+                      <div className="flex items-center justify-between gap-1 sm:gap-2 mb-2 sm:mb-3">
+                        <span
+                          className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider ${tierBadgeClass}`}
+                        >
+                          {pkg.id}
                         </span>
-                        <span className="text-sm sm:text-base font-bold text-ink-900">
-                          {pkg.price}
+                        <span className="text-[10px] sm:text-xs font-semibold text-brand-green-700 bg-brand-green-50 px-1.5 sm:px-2 py-0.5 rounded truncate">
+                          {pkg.space}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-1.5 border-t border-gray-200/60">
-                        <span className="text-ink-600 font-medium">
-                          {lang === "bn" ? "বুকিং মানি:" : "Booking Money:"}
-                        </span>
-                        <span className="font-semibold text-brand-green-700">
-                          {pkg.booking}
-                        </span>
-                      </div>
-                    </div>
 
-                    {/* Quick Features */}
-                    <ul className="text-xs text-ink-700 space-y-2.5 mb-6 flex-1">
-                      <li className="flex items-start gap-2">
-                        <RiCheckboxCircleFill className="w-4 h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                        <span>{lang === "bn" ? "২০ জনের খরচ মূল্যে চিকিৎসা" : "At-cost care for 20 nominees"}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <RiCheckboxCircleFill className="w-4 h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                        <span>{lang === "bn" ? "বাৎসরিক লভ্যাংশ অংশীদারিত্ব" : "Annual dividend profit share"}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <RiCheckboxCircleFill className="w-4 h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                        <span>{lang === "bn" ? "সাফ-কবলা আজীবন দলিল" : "Saf-Kabala deed registration"}</span>
-                      </li>
-                    </ul>
+                      {/* Title */}
+                      <h4 className="text-sm sm:text-lg lg:text-xl font-bold text-ink-900 mb-2 sm:mb-3 leading-snug">
+                        {lang === "bn" ? pkg.nameBn : pkg.name}
+                      </h4>
+
+                      {/* Price and Booking Breakdown */}
+                      <div className="space-y-1 sm:space-y-2 py-2 sm:py-3 px-2 sm:px-3.5 bg-surface-50 rounded-lg border border-gray-100 text-[11px] sm:text-xs mb-3 sm:mb-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
+                          <span className="text-ink-600 text-[10px] sm:text-xs font-medium">
+                            {lang === "bn" ? "মোট মূল্য:" : "Total Price:"}
+                          </span>
+                          <span className="text-xs sm:text-base font-bold text-ink-900">
+                            {pkg.price}
+                          </span>
+                        </div>
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pt-1 sm:pt-1.5 border-t border-gray-200/60">
+                          <span className="text-ink-600 text-[10px] sm:text-xs font-medium">
+                            {lang === "bn" ? "বুকিং:" : "Booking:"}
+                          </span>
+                          <span className="text-[11px] sm:text-xs font-semibold text-brand-green-700">
+                            {pkg.booking}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Quick Features */}
+                      <ul className="text-[11px] sm:text-xs text-ink-700 space-y-1.5 sm:space-y-2.5 mb-3.5 sm:mb-6">
+                        <li className="flex items-start gap-1.5 sm:gap-2">
+                          <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
+                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "২০ জনের খরচ মূল্যে চিকিৎসা" : "At-cost care for 20 nominees"}</span>
+                        </li>
+                        <li className="flex items-start gap-1.5 sm:gap-2">
+                          <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
+                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "বাৎসরিক লভ্যাংশ শেয়ার" : "Annual dividend profit share"}</span>
+                        </li>
+                        <li className="flex items-start gap-1.5 sm:gap-2">
+                          <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
+                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "সাফ-কবলা আজীবন দলিল" : "Saf-Kabala deed registration"}</span>
+                        </li>
+                      </ul>
+                    </div>
 
                     {/* Booking CTA Button */}
                     <a
                       href={`tel:${CONTACT.phone1Raw}`}
-                      className={`w-full py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                      className={`w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors mt-auto ${
                         isPlatinum
                           ? "bg-slate-900 hover:bg-slate-800 text-amber-300"
                           : "bg-brand-green-600 hover:bg-brand-green-700 text-white"
                       }`}
                     >
-                      <RiPhoneFill className="w-3.5 h-3.5" />
-                      <span>{lang === "bn" ? "বুকিং নিশ্চিত করুন" : "Book This Package"}</span>
+                      <RiPhoneFill className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <span>{lang === "bn" ? "বুকিং নিশ্চিত করুন" : "Book Package"}</span>
                     </a>
                   </div>
                 </div>
@@ -215,37 +340,18 @@ export default function Ownership() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: Image Poster Card */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div
-                  onClick={() => window.dispatchEvent(new CustomEvent("open-halal-promo"))}
-                  className="relative w-full aspect-square max-w-[380px] rounded-xl overflow-hidden border border-gray-200 bg-surface-50 cursor-pointer group"
-                  title={lang === "bn" ? "পূর্ণ স্ক্রিনে পোস্টারটি দেখতে ক্লিক করুন" : "Click to view full size"}
-                >
+                <div className="relative w-full aspect-square max-w-[380px] rounded-xl overflow-hidden border border-gray-200 bg-surface-50 shadow-subtle">
                   <Image
                     src="/images/shareposterpoup.webp"
                     alt="1 বিনিয়োগে 4 হালাল আয়ের উৎস"
                     fill
                     sizes="(max-width: 1024px) 100vw, 400px"
-                    className="object-contain group-hover:scale-[1.02] transition-transform duration-200"
+                    className="object-contain"
                   />
-                  {/* Subtle Hover Hint */}
-                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2 text-white font-semibold text-xs sm:text-sm">
-                    <RiEyeLine size={18} />
-                    <span>{lang === "bn" ? "বড় করে দেখুন" : "View Full Size"}</span>
-                  </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between w-full max-w-[380px] px-1 text-xs">
-                  <span className="text-ink-600 font-medium">
-                    {lang === "bn" ? "অফিসিয়াল মেম্বারশিপ অফার পোস্টার" : "Official Membership Offer Poster"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => window.dispatchEvent(new CustomEvent("open-halal-promo"))}
-                    className="inline-flex items-center gap-1 text-brand-green-700 hover:text-brand-green-800 font-semibold cursor-pointer"
-                  >
-                    <RiEyeLine size={14} />
-                    <span>{lang === "bn" ? "বড় করে দেখুন" : "View Fullscreen"}</span>
-                  </button>
+                <div className="mt-3 text-center w-full max-w-[380px] px-1 text-xs text-ink-600 font-medium">
+                  {lang === "bn" ? "অফিসিয়াল মেম্বারশিপ অফার পোস্টার" : "Official Membership Offer Poster"}
                 </div>
               </div>
 
@@ -268,74 +374,82 @@ export default function Ownership() {
                   </p>
                 </div>
 
-                {/* 4 Projects Grid - Minimalist without icon clutter */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                {/* 4 Projects Grid - 2 columns on all devices for balanced 4-pillar symmetry */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 mb-6">
                   {/* 1. Dhaka Fantasy Island */}
-                  <div className="p-4 rounded-xl bg-surface-50 border border-gray-200/80">
-                    <h4 className="font-bold text-ink-900 text-sm sm:text-base mb-1">
-                      {lang === "bn"
-                        ? "১. ঢাকা ফ্যান্টাসি আইল্যান্ড"
-                        : "1. Dhaka Fantasy Island"}
-                      <span className="block text-xs font-normal text-brand-green-700 mt-0.5">
-                        {lang === "bn" ? "(ইকো হোটেল ও রিসোর্ট)" : "(Eco Hotel & Resort)"}
-                      </span>
-                    </h4>
-                    <p className="text-xs sm:text-sm text-ink-600 leading-relaxed mt-1">
-                      {lang === "bn"
-                        ? "মোহাম্মদপুরের হোটেল এন্ড রিসোর্ট থাকা ও অতিথির হালাল আয়ের সুবিধা।"
-                        : "Mohammadpur hotel & resort stay accommodations and guest halal earnings."}
-                    </p>
+                  <div className="p-3 sm:p-4 rounded-xl bg-surface-50 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-bold text-ink-900 text-xs sm:text-base mb-0.5 sm:mb-1">
+                        {lang === "bn"
+                          ? "১. ঢাকা ফ্যান্টাসি আইল্যান্ড"
+                          : "1. Dhaka Fantasy Island"}
+                        <span className="block text-[11px] sm:text-xs font-normal text-brand-green-700 mt-0.5">
+                          {lang === "bn" ? "(ইকো হোটেল ও রিসোর্ট)" : "(Eco Hotel & Resort)"}
+                        </span>
+                      </h4>
+                      <p className="text-[11px] sm:text-sm text-ink-600 leading-snug sm:leading-relaxed mt-1">
+                        {lang === "bn"
+                          ? "মোহাম্মদপুরের হোটেল এন্ড রিসোর্ট থাকা ও অতিথির হালাল আয়ের সুবিধা।"
+                          : "Mohammadpur hotel & resort stay accommodations and guest halal earnings."}
+                      </p>
+                    </div>
                   </div>
 
                   {/* 2. Sun Care Hospital */}
-                  <div className="p-4 rounded-xl bg-surface-50 border border-gray-200/80">
-                    <h4 className="font-bold text-ink-900 text-sm sm:text-base mb-1">
-                      {lang === "bn"
-                        ? "২. সান কেয়ার হাসপাতাল"
-                        : "2. Sun Care Hospital"}
-                      <span className="block text-xs font-normal text-brand-green-700 mt-0.5">
-                        {lang === "bn" ? "ও ডায়াগনস্টিক সেন্টার লিমিটেড" : "& Diagnostic Center Ltd."}
-                      </span>
-                    </h4>
-                    <p className="text-xs sm:text-sm text-ink-600 leading-relaxed mt-1">
-                      {lang === "bn"
-                        ? "হাসপাতালের সকল প্রকার সার্ভিস ও ডায়াগনস্টিক খরচে প্রতি খরচের ন্যূনতম ২০% ছাড়ের সুযোগ।"
-                        : "Minimum 20% discount on all hospital services and diagnostic tests."}
-                    </p>
+                  <div className="p-3 sm:p-4 rounded-xl bg-surface-50 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-bold text-ink-900 text-xs sm:text-base mb-0.5 sm:mb-1">
+                        {lang === "bn"
+                          ? "২. সান কেয়ার হাসপাতাল"
+                          : "2. Sun Care Hospital"}
+                        <span className="block text-[11px] sm:text-xs font-normal text-brand-green-700 mt-0.5">
+                          {lang === "bn" ? "ও ডায়াগনস্টিক সেন্টার" : "& Diagnostic Center"}
+                        </span>
+                      </h4>
+                      <p className="text-[11px] sm:text-sm text-ink-600 leading-snug sm:leading-relaxed mt-1">
+                        {lang === "bn"
+                          ? "হাসপাতালের সকল প্রকার সার্ভিস ও ডায়াগনস্টিক খরচে প্রতি খরচের ন্যূনতম ২০% ছাড়।"
+                          : "Minimum 20% discount on all hospital services and diagnostic tests."}
+                      </p>
+                    </div>
                   </div>
 
                   {/* 3. Sunset Hotel & Resort */}
-                  <div className="p-4 rounded-xl bg-surface-50 border border-gray-200/80">
-                    <h4 className="font-bold text-ink-900 text-sm sm:text-base mb-1">
-                      {lang === "bn"
-                        ? "৩. সানসেট হোটেল ও রিসোর্ট"
-                        : "3. Sunset Hotel & Resort"}
-                      <span className="block text-xs font-normal text-brand-green-700 mt-0.5">
-                        {lang === "bn" ? "(কুয়াকাটা)" : "(Kuakata)"}
-                      </span>
-                    </h4>
-                    <p className="text-xs sm:text-sm text-ink-600 leading-relaxed mt-1">
-                      {lang === "bn"
-                        ? "একই সাথে কুয়াকাটার দুটি হোটেল থাকা ও হালাল আয়ের সুবিধা।"
-                        : "Dual-hotel accommodations in Kuakata with halal profit dividends."}
-                    </p>
+                  <div className="p-3 sm:p-4 rounded-xl bg-surface-50 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-bold text-ink-900 text-xs sm:text-base mb-0.5 sm:mb-1">
+                        {lang === "bn"
+                          ? "৩. সানসেট হোটেল ও রিসোর্ট"
+                          : "3. Sunset Hotel & Resort"}
+                        <span className="block text-[11px] sm:text-xs font-normal text-brand-green-700 mt-0.5">
+                          {lang === "bn" ? "(কুয়াকাটা)" : "(Kuakata)"}
+                        </span>
+                      </h4>
+                      <p className="text-[11px] sm:text-sm text-ink-600 leading-snug sm:leading-relaxed mt-1">
+                        {lang === "bn"
+                          ? "একই সাথে কুয়াকাটার দুটি হোটেল থাকা ও হালাল আয়ের সুবিধা।"
+                          : "Dual-hotel accommodations in Kuakata with halal profit dividends."}
+                      </p>
+                    </div>
                   </div>
 
                   {/* 4. Mangrove Eco Resort */}
-                  <div className="p-4 rounded-xl bg-surface-50 border border-gray-200/80">
-                    <h4 className="font-bold text-ink-900 text-sm sm:text-base mb-1">
-                      {lang === "bn"
-                        ? "৪. ম্যানগ্রোভ ইকো রিসোর্ট"
-                        : "4. Mangrove Eco Resort"}
-                      <span className="block text-xs font-normal text-brand-green-700 mt-0.5">
-                        {lang === "bn" ? "(ইকো রিসোর্ট)" : "(Eco Resort)"}
-                      </span>
-                    </h4>
-                    <p className="text-xs sm:text-sm text-ink-600 leading-relaxed mt-1">
-                      {lang === "bn"
-                        ? "প্রকৃতির মাঝে ইকো রিসোর্ট থাকায় ও হালাল আয়ের সুবিধা।"
-                        : "Nature eco-resort stays and continuous halal dividend returns."}
-                    </p>
+                  <div className="p-3 sm:p-4 rounded-xl bg-surface-50 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-bold text-ink-900 text-xs sm:text-base mb-0.5 sm:mb-1">
+                        {lang === "bn"
+                          ? "৪. ম্যানগ্রোভ ইকো রিসোর্ট"
+                          : "4. Mangrove Eco Resort"}
+                        <span className="block text-[11px] sm:text-xs font-normal text-brand-green-700 mt-0.5">
+                          {lang === "bn" ? "(ইকো রিসোর্ট)" : "(Eco Resort)"}
+                        </span>
+                      </h4>
+                      <p className="text-[11px] sm:text-sm text-ink-600 leading-snug sm:leading-relaxed mt-1">
+                        {lang === "bn"
+                          ? "প্রকৃতির মাঝে ইকো রিসোর্ট থাকায় ও হালাল আয়ের সুবিধা।"
+                          : "Nature eco-resort stays and continuous halal dividend returns."}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -467,93 +581,144 @@ export default function Ownership() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card 1: Completed Architectural Vision */}
-            <div className="group rounded-xl overflow-hidden border border-gray-200 bg-surface-50 flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                <Image
-                  src="/images/Sun Care Hospital.webp"
-                  alt="Sun Care Hospital 10-Story Architectural Building Vision"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 380px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                  <RiBuilding4Fill className="w-3.5 h-3.5 text-brand-green-400" />
-                  <span>{lang === "bn" ? "পূর্ণাঙ্গ ভবন মডেল" : "Architectural Vision"}</span>
-                </div>
-              </div>
-              <div className="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <h4 className="font-bold text-ink-900 text-sm mb-1">
-                    {lang === "bn" ? "১০+ তলা আধুনিক টাওয়ার" : "10+ Story Modern Tower"}
-                  </h4>
-                  <p className="text-xs text-ink-600 leading-relaxed">
-                    {lang === "bn"
-                      ? "আধুনিক কাঁচের ফেসাড, রুফটপ গার্ডেন এবং ১০০+ শয্যা বিশিষ্ট আন্তর্জাতিক মানের হাসপাতাল।"
-                      : "Modern glass curtain facade, rooftop canopy, and 100+ hospital beds."}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: Main Entrance & Reception */}
-            <div className="group rounded-xl overflow-hidden border border-gray-200 bg-surface-50 flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                <Image
-                  src="/images/Suncare hospital close view.webp"
-                  alt="Sun Care Hospital Main Entrance and Reception Facade"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 380px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                  <RiDoorOpenFill className="w-3.5 h-3.5 text-brand-green-400" />
-                  <span>{lang === "bn" ? "প্রধান প্রবেশদ্বার" : "Main Entrance"}</span>
-                </div>
-              </div>
-              <div className="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <h4 className="font-bold text-ink-900 text-sm mb-1">
-                    {lang === "bn" ? "রিসেপশন ও জরুরি ড্রাইভওয়ে" : "Reception & Driveway"}
-                  </h4>
-                  <p className="text-xs text-ink-600 leading-relaxed">
-                    {lang === "bn"
-                      ? "৪০ ফুট এভিনিউ রোডে সরাসরি অ্যাম্বুলেন্স র‌্যাম্প ও নান্দনিক ড্রাইভওয়ে প্রবেশমুখ।"
-                      : "40-ft avenue road access with direct emergency ambulance ramp and grand reception."}
-                  </p>
-                </div>
+          {/* Mobile Sliding Carousel View (One-by-one with swipe & auto-slide) */}
+          <div className="block md:hidden">
+            <div
+              className="overflow-hidden relative rounded-xl"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onMouseEnter={() => setIsProgressPaused(true)}
+              onMouseLeave={() => setIsProgressPaused(false)}
+            >
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${activeProgressSlide * 100}%)` }}
+              >
+                {constructionCards.map((card) => {
+                  const BadgeIcon = card.badgeIcon;
+                  return (
+                    <div key={card.id} className="w-full flex-shrink-0 px-0.5">
+                      <div className={`rounded-xl overflow-hidden border ${card.borderClass} flex flex-col shadow-xs bg-white`}>
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                          <Image
+                            src={card.image}
+                            alt={card.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 380px"
+                            className="object-cover"
+                          />
+                          <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
+                            {card.isLive ? (
+                              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                            ) : BadgeIcon ? (
+                              <BadgeIcon className={`w-3.5 h-3.5 ${card.badgeColor}`} />
+                            ) : null}
+                            <span>{card.badgeText}</span>
+                          </div>
+                        </div>
+                        <div className="p-4 flex flex-col justify-between min-h-[105px]">
+                          <div>
+                            <h4 className="font-bold text-ink-900 text-sm mb-1">
+                              {card.title}
+                            </h4>
+                            <p className="text-xs text-ink-600 leading-relaxed">
+                              {card.desc}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Card 3: Live On-Site Construction Milestone */}
-            <div className="group rounded-xl overflow-hidden border border-amber-200 bg-amber-50/30 flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                <Image
-                  src="/images/Hospital view.webp"
-                  alt="Sun Care Hospital Live Construction Site at Mohammadpur Dhaka"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 380px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>{lang === "bn" ? "বাস্তব সাইট ছবি" : "Live Site Photo"}</span>
-                </div>
+            {/* Mobile Controls & Indicator Dots */}
+            <div className="flex items-center justify-between mt-4 px-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProgressPaused(true);
+                  setActiveProgressSlide((prev) => (prev - 1 + 3) % 3);
+                }}
+                className="w-8 h-8 rounded-full border border-gray-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
+                aria-label="Previous image"
+              >
+                <RiArrowLeftSLine size={20} />
+              </button>
+
+              <div className="flex items-center gap-2">
+                {[0, 1, 2].map((idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setIsProgressPaused(true);
+                      setActiveProgressSlide(idx);
+                    }}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      activeProgressSlide === idx
+                        ? "w-6 bg-brand-green-600"
+                        : "w-2 bg-gray-200 hover:bg-gray-300"
+                    }`}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
               </div>
-              <div className="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <h4 className="font-bold text-ink-900 text-sm mb-1">
-                    {lang === "bn" ? "দৃশ্যমান বাস্তব নির্মাণ অগ্রগতি" : "Physical Construction in Progress"}
-                  </h4>
-                  <p className="text-xs text-ink-600 leading-relaxed">
-                    {lang === "bn"
-                      ? "বসিলা গার্ডেন সিটিতে দ্রুততম গতিতে নিজস্ব ভবনের স্ট্রাকচারাল নির্মাণ সম্পন্ন হচ্ছে।"
-                      : "Multi-story reinforced superstructure actively rising on verified hospital land."}
-                  </p>
-                </div>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProgressPaused(true);
+                  setActiveProgressSlide((prev) => (prev + 1) % 3);
+                }}
+                className="w-8 h-8 rounded-full border border-gray-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
+                aria-label="Next image"
+              >
+                <RiArrowRightSLine size={20} />
+              </button>
             </div>
+          </div>
+
+          {/* Desktop 3-Card Grid */}
+          <div className="hidden md:grid md:grid-cols-3 gap-6">
+            {constructionCards.map((card) => {
+              const BadgeIcon = card.badgeIcon;
+              return (
+                <div
+                  key={card.id}
+                  className={`group rounded-xl overflow-hidden border ${card.borderClass} flex flex-col`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
+                      {card.isLive ? (
+                        <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                      ) : BadgeIcon ? (
+                        <BadgeIcon className={`w-3.5 h-3.5 ${card.badgeColor}`} />
+                      ) : null}
+                      <span>{card.badgeText}</span>
+                    </div>
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-bold text-ink-900 text-sm mb-1">
+                        {card.title}
+                      </h4>
+                      <p className="text-xs text-ink-600 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -584,10 +749,11 @@ export default function Ownership() {
                 <span>{lang === "bn" ? "ব্রোশিওর দেখুন (PDF)" : "View Brochure (PDF)"}</span>
               </a>
 
+              {/* Hidden on mobile mode, visible on tablet & desktop */}
               <button
                 type="button"
                 onClick={() => setLeafletOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-100 hover:bg-surface-200 text-xs sm:text-sm font-semibold text-ink-900 transition-colors border border-gray-200 cursor-pointer flex-shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-100 hover:bg-surface-200 text-xs sm:text-sm font-semibold text-ink-900 transition-colors border border-gray-200 cursor-pointer flex-shrink-0"
               >
                 <RiEyeLine className="w-4 h-4 text-brand-green-600" />
                 <span>{ownership.viewLeaflet}</span>

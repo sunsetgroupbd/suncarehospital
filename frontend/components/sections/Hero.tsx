@@ -45,10 +45,59 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative bg-surface-50 py-10 lg:py-20"
+      className="relative bg-surface-50 py-10 lg:py-20 overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Decorative SVG background shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
+        {/* Soft radial ambient glow */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-green-100/40 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-green-50/70 rounded-full blur-3xl" />
+
+        {/* Geometric Dots Grid Pattern */}
+        <svg
+          className="absolute top-6 right-6 lg:right-16 w-72 h-72 text-brand-green-600/[0.05]"
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="hero-dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.5" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#hero-dots)" />
+        </svg>
+
+        {/* Elegant Fluid Wave Line at bottom */}
+        <svg
+          className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[1400px] h-48 text-brand-green-600/[0.035]"
+          viewBox="0 0 1200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,100 C300,180 600,20 900,100 C1050,140 1150,80 1200,60 L1200,200 L0,200 Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        {/* Abstract Concentric Rings */}
+        <svg
+          className="absolute top-1/4 -left-12 w-64 h-64 text-brand-green-700/[0.035]"
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" />
+          <circle cx="100" cy="100" r="95" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           {/* Right Column (5 cols on desktop, FIRST on mobile via order-1) */}
@@ -155,19 +204,19 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Trust chips */}
-            <div className="flex flex-wrap gap-2.5 pt-2">
+            {/* Trust chips - symmetrical 2x2 grid for balanced alignment across all screens */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-2 max-w-lg">
               {trustChips.map((chip) => (
                 <div
                   key={chip}
-                  className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-lg text-xs font-semibold text-ink-900 border border-gray-100 shadow-subtle"
+                  className="flex items-center gap-2 px-3 py-2 sm:py-2.5 bg-white rounded-xl text-xs sm:text-sm font-semibold text-ink-900 border border-gray-100 shadow-subtle min-h-[44px]"
                 >
                   <RiCheckboxCircleFill
-                    size={15}
+                    size={16}
                     className="text-brand-green-600 flex-shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{chip}</span>
+                  <span className="leading-snug">{chip}</span>
                 </div>
               ))}
             </div>

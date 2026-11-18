@@ -48,10 +48,56 @@ export default function Facilities() {
   return (
     <section
       id="facilities"
-      className="py-20 md:py-28 bg-white"
+      className="relative py-20 md:py-28 bg-white overflow-hidden"
       aria-labelledby="facilities-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Decorative SVG background shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
+        {/* Soft flowing healthcare curves */}
+        <svg
+          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[1400px] h-96 text-brand-green-600/[0.02]"
+          viewBox="0 0 1400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 100 C 350 300, 700 0, 1050 200 C 1250 300, 1350 150, 1400 100 L 1400 0 L 0 0 Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        {/* Gentle medical pulse / heartbeat ECG subtle line */}
+        <svg
+          className="absolute bottom-16 right-0 w-96 h-32 text-brand-green-600/[0.04]"
+          viewBox="0 0 400 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M0,50 L120,50 L135,30 L150,75 L165,15 L180,85 L195,50 L400,50" />
+        </svg>
+
+        {/* Dot pattern accent on left */}
+        <svg
+          className="absolute top-1/3 -left-8 w-48 h-48 text-brand-green-600/[0.03]"
+          viewBox="0 0 160 160"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="facilities-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.5" />
+            </pattern>
+          </defs>
+          <rect width="160" height="160" fill="url(#facilities-dots)" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section header */}
         <div className="text-center mb-16 md:mb-20 flex flex-col items-center gap-3">
@@ -93,22 +139,6 @@ export default function Facilities() {
                       sizes="(max-width: 1024px) 100vw, 600px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-
-                    {/* Gradient overlay for contrast */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-
-                    {/* Floating badge over image */}
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm border border-gray-100 shadow-subtle text-xs font-bold text-ink-900 truncate">
-                        <div className="w-5 h-5 rounded-md bg-brand-green-100 text-brand-green-700 flex items-center justify-center flex-shrink-0">
-                          <Icon size={13} aria-hidden="true" />
-                        </div>
-                        <span className="truncate">{title}</span>
-                      </div>
-                      <span className="hidden sm:inline-block px-2.5 py-1 rounded-md bg-brand-green-600/90 backdrop-blur-sm text-white text-[11px] font-semibold flex-shrink-0">
-                        {lang === "bn" ? "আধুনিক মান" : "Standard Care"}
-                      </span>
-                    </div>
                   </div>
                 </div>
 

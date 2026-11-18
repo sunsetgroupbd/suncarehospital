@@ -98,10 +98,47 @@ export default function AppointmentForm() {
   return (
     <section
       id="appointment"
-      className="py-20 md:py-28 bg-white"
+      className="relative py-20 md:py-28 bg-white overflow-hidden"
       aria-labelledby="appointment-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Decorative SVG background shapes */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
+        <div className="absolute top-10 right-10 w-96 h-96 bg-brand-green-50/80 rounded-full blur-3xl" />
+
+        {/* Soft Grid Matrix Accent */}
+        <svg
+          className="absolute -top-10 -right-10 w-72 h-72 text-brand-green-600/[0.04]"
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="appointment-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.5" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#appointment-dots)" />
+        </svg>
+
+        {/* Abstract organic curve on bottom-left */}
+        <svg
+          className="absolute -bottom-20 -left-20 w-96 h-96 text-brand-green-600/[0.03]"
+          viewBox="0 0 400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M 50,200 C 50,90 90,50 200,50 C 310,50 350,90 350,200 C 350,310 310,350 200,350 C 90,350 50,310 50,200 Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeDasharray="8 8"
+          />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left: Info */}
