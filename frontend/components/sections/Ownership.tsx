@@ -15,8 +15,6 @@ import {
   RiCloseLine,
   RiMapPin2Fill,
   RiWhatsappFill,
-  RiHammerFill,
-  RiDoorOpenFill,
   RiDownload2Fill,
   RiFilePdfFill,
   RiArrowLeftSLine,
@@ -66,15 +64,11 @@ export default function Ownership() {
     setIsProgressPaused(false);
   };
 
-  const constructionCards = [
+  const hospitalShowcaseCards = [
     {
       id: "vision",
       image: "/images/Sun Care Hospital.webp",
       alt: "Sun Care Hospital 10-Story Architectural Building Vision",
-      badgeIcon: RiBuilding4Fill,
-      badgeText: lang === "bn" ? "পূর্ণাঙ্গ ভবন মডেল" : "Architectural Vision",
-      badgeColor: "text-brand-green-400",
-      isLive: false,
       title: lang === "bn" ? "১০+ তলা আধুনিক টাওয়ার" : "10+ Story Modern Tower",
       desc:
         lang === "bn"
@@ -86,10 +80,6 @@ export default function Ownership() {
       id: "entrance",
       image: "/images/Suncare hospital close view.webp",
       alt: "Sun Care Hospital Main Entrance and Reception Facade",
-      badgeIcon: RiDoorOpenFill,
-      badgeText: lang === "bn" ? "প্রধান প্রবেশদ্বার" : "Main Entrance",
-      badgeColor: "text-brand-green-400",
-      isLive: false,
       title: lang === "bn" ? "রিসেপশন ও জরুরি ড্রাইভওয়ে" : "Reception & Driveway",
       desc:
         lang === "bn"
@@ -100,17 +90,13 @@ export default function Ownership() {
     {
       id: "live",
       image: "/images/Hospital view.webp",
-      alt: "Sun Care Hospital Live Construction Site at Mohammadpur Dhaka",
-      badgeIcon: null,
-      badgeText: lang === "bn" ? "বাস্তব সাইট ছবি" : "Live Site Photo",
-      badgeColor: "text-amber-400",
-      isLive: true,
-      title: lang === "bn" ? "দৃশ্যমান বাস্তব নির্মাণ অগ্রগতি" : "Physical Construction in Progress",
+      alt: "Sun Care Hospital Building at Mohammadpur Dhaka",
+      title: lang === "bn" ? "নিজস্ব জমিতে বহুতল হাসপাতাল ভবন" : "Multi-Story Hospital on Verified Land",
       desc:
         lang === "bn"
-          ? "বসিলা গার্ডেন সিটিতে দ্রুততম গতিতে নিজস্ব ভবনের স্ট্রাকচারাল নির্মাণ সম্পন্ন হচ্ছে।"
-          : "Multi-story reinforced superstructure actively rising on verified hospital land.",
-      borderClass: "border-amber-200 bg-amber-50/30",
+          ? "বসিলা গার্ডেন সিটির নিজস্ব জমিতে প্রতিষ্ঠিত ১০+ তলা আধুনিক হাসপাতাল কমপ্লেক্স।"
+          : "10+ story reinforced multi-specialty hospital complex established on verified hospital land.",
+      borderClass: "border-gray-200 bg-surface-50",
     },
   ];
 
@@ -261,56 +247,89 @@ export default function Ownership() {
 
                   <div className="p-3 sm:p-5 lg:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      {/* Tier Badge & Space Allocation */}
-                      <div className="flex items-center justify-between gap-1 sm:gap-2 mb-2 sm:mb-3">
+                      {/* Tier Badge & Units Tag */}
+                      <div className="flex items-center justify-between gap-1 sm:gap-2 mb-2 sm:mb-2.5">
                         <span
                           className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider ${tierBadgeClass}`}
                         >
                           {pkg.id}
                         </span>
-                        <span className="text-[10px] sm:text-xs font-semibold text-brand-green-700 bg-brand-green-50 px-1.5 sm:px-2 py-0.5 rounded truncate">
-                          {pkg.space}
+                        <span className="text-[10px] sm:text-xs font-bold text-slate-800 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded">
+                          {pkg.units}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-sm sm:text-lg lg:text-xl font-bold text-ink-900 mb-2 sm:mb-3 leading-snug">
+                      <h4 className="text-sm sm:text-lg lg:text-xl font-bold text-ink-900 mb-1.5 sm:mb-2 leading-snug">
                         {lang === "bn" ? pkg.nameBn : pkg.name}
                       </h4>
 
-                      {/* Price and Booking Breakdown */}
-                      <div className="space-y-1 sm:space-y-2 py-2 sm:py-3 px-2 sm:px-3.5 bg-surface-50 rounded-lg border border-gray-100 text-[11px] sm:text-xs mb-3 sm:mb-5">
+                      {/* Deeded Space with Land + Build breakdown */}
+                      <div className="mb-3 px-2 py-1.5 rounded bg-brand-green-50/70 border border-brand-green-100/80 text-[10px] sm:text-[11px] text-brand-green-900 leading-tight">
+                        <div className="font-bold flex items-center justify-between">
+                          <span>{lang === "bn" ? "রেজিস্ট্রি স্পেস:" : "Deeded Area:"}</span>
+                          <span className="text-brand-green-700">{pkg.space}</span>
+                        </div>
+                        <div className="text-[9px] sm:text-[10px] text-ink-500 mt-0.5 truncate">
+                          ({pkg.deededArea})
+                        </div>
+                      </div>
+
+                      {/* Price, Booking and Remaining Breakdown */}
+                      <div className="space-y-1 sm:space-y-1.5 py-2 sm:py-2.5 px-2 sm:px-3 bg-surface-50 rounded-lg border border-gray-100 text-[11px] sm:text-xs mb-3 sm:mb-4">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
                           <span className="text-ink-600 text-[10px] sm:text-xs font-medium">
-                            {lang === "bn" ? "মোট মূল্য:" : "Total Price:"}
+                            {lang === "bn" ? "প্যাকেজ মূল্য:" : "Package Price:"}
                           </span>
                           <span className="text-xs sm:text-base font-bold text-ink-900">
                             {pkg.price}
                           </span>
                         </div>
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pt-1 sm:pt-1.5 border-t border-gray-200/60">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pt-1 border-t border-gray-200/60">
                           <span className="text-ink-600 text-[10px] sm:text-xs font-medium">
-                            {lang === "bn" ? "বুকিং:" : "Booking:"}
+                            {lang === "bn" ? "বুকিং মানি:" : "Booking Money:"}
                           </span>
                           <span className="text-[11px] sm:text-xs font-semibold text-brand-green-700">
                             {pkg.booking}
                           </span>
                         </div>
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pt-1 border-t border-gray-200/60">
+                          <span className="text-ink-500 text-[9px] sm:text-[11px]">
+                            {lang === "bn" ? "অবশিষ্ট ব্যালেন্স:" : "Remaining Balance:"}
+                          </span>
+                          <span className="text-[10px] sm:text-xs font-medium text-ink-700">
+                            {pkg.remaining}
+                          </span>
+                        </div>
                       </div>
 
-                      {/* Quick Features */}
-                      <ul className="text-[11px] sm:text-xs text-ink-700 space-y-1.5 sm:space-y-2.5 mb-3.5 sm:mb-6">
+                      {/* Quick Features per Tier */}
+                      <ul className="text-[11px] sm:text-xs text-ink-700 space-y-1.5 sm:space-y-2 mb-3.5 sm:mb-5">
                         <li className="flex items-start gap-1.5 sm:gap-2">
                           <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "২০ জনের খরচ মূল্যে চিকিৎসা" : "At-cost care for 20 nominees"}</span>
+                          <span className="leading-tight sm:leading-normal font-semibold text-ink-900">
+                            {lang === "bn"
+                              ? `${pkg.nominees} খরচ মূল্যে সেবা`
+                              : `${pkg.nominees} at institutional cost`}
+                          </span>
                         </li>
                         <li className="flex items-start gap-1.5 sm:gap-2">
                           <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "বাৎসরিক লভ্যাংশ শেয়ার" : "Annual dividend profit share"}</span>
+                          <span className="leading-tight sm:leading-normal">
+                            {lang === "bn" ? "বাৎসরিক লভ্যাংশ অংশীদারিত্ব" : "Annual operating profit share"}
+                          </span>
                         </li>
                         <li className="flex items-start gap-1.5 sm:gap-2">
                           <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
-                          <span className="leading-tight sm:leading-normal">{lang === "bn" ? "সাফ-কবলা আজীবন দলিল" : "Saf-Kabala deed registration"}</span>
+                          <span className="leading-tight sm:leading-normal">
+                            {lang === "bn" ? "সাফ-কবলা আজীবন দলিল" : "Permanent Saf-Kabala deed"}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5 sm:gap-2">
+                          <RiCheckboxCircleFill className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green-600 flex-shrink-0 mt-0.5" />
+                          <span className="leading-tight sm:leading-normal text-ink-600">
+                            {lang === "bn" ? "শরীয়াহ বোর্ডের তত্ত্বাবধান" : "Shariah Committee supervision"}
+                          </span>
                         </li>
                       </ul>
                     </div>
@@ -562,12 +581,12 @@ export default function Ownership() {
           </div>
         </div>
 
-        {/* Tangible Real Estate & Rapid Construction Progress Showcase */}
+        {/* Tangible Real Estate & Hospital Infrastructure Showcase */}
         <div className="mb-14 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 lg:p-10 shadow-subtle">
           <div className="max-w-3xl mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-green-50 text-brand-green-800 text-xs font-bold border border-brand-green-200 mb-2.5">
-              <RiHammerFill className="w-3.5 h-3.5 text-amber-600" />
-              <span>{lang === "bn" ? "বাস্তব অবকাঠামো ও নির্মাণ অগ্রগতি" : "Tangible Asset & On-Site Construction"}</span>
+              <RiBuilding4Fill className="w-3.5 h-3.5 text-brand-green-600" />
+              <span>{lang === "bn" ? "বাস্তব অবকাঠামো ও নিজস্ব জমি" : "Tangible Asset & Verified Hospital Land"}</span>
             </span>
             <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink-900 tracking-tight">
               {lang === "bn"
@@ -576,8 +595,8 @@ export default function Ownership() {
             </h3>
             <p className="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">
               {lang === "bn"
-                ? "মোহাম্মদপুর বসিলা গার্ডেন সিটির ৪০ ফিট এভিনিউ রোডে সান কেয়ার হাসপাতালের বহুতল ভবনের নির্মাণ কাজ পুরোদমে এগিয়ে চলেছে। সাফ-কবলা রেজিস্ট্রি দলিলের মাধ্যমে নিশ্চিত করুন আপনার আজীবন স্থায়ী সম্পদ।"
-                : "Active multi-story concrete superstructure advancing at Bosila Garden City, Mohammadpur. Saf-Kabala deed registration secures your perpetual real-estate healthcare asset."}
+                ? "মোহাম্মদপুর বসিলা গার্ডেন সিটির ৪০ ফিট এভিনিউ রোডে সান কেয়ার হাসপাতালের বহুতল নিজস্ব হাসপাতাল ভবন। সাফ-কবলা রেজিস্ট্রি দলিলের মাধ্যমে নিশ্চিত করুন আপনার আজীবন স্থায়ী সম্পদ।"
+                : "Prime multi-story hospital infrastructure situated at Bosila Garden City, Mohammadpur. Saf-Kabala deed registration secures your perpetual real-estate healthcare asset."}
             </p>
           </div>
 
@@ -594,42 +613,31 @@ export default function Ownership() {
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${activeProgressSlide * 100}%)` }}
               >
-                {constructionCards.map((card) => {
-                  const BadgeIcon = card.badgeIcon;
-                  return (
-                    <div key={card.id} className="w-full flex-shrink-0 px-0.5">
-                      <div className={`rounded-xl overflow-hidden border ${card.borderClass} flex flex-col shadow-xs bg-white`}>
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                          <Image
-                            src={card.image}
-                            alt={card.alt}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 380px"
-                            className="object-cover"
-                          />
-                          <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                            {card.isLive ? (
-                              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                            ) : BadgeIcon ? (
-                              <BadgeIcon className={`w-3.5 h-3.5 ${card.badgeColor}`} />
-                            ) : null}
-                            <span>{card.badgeText}</span>
-                          </div>
-                        </div>
-                        <div className="p-4 flex flex-col justify-between min-h-[105px]">
-                          <div>
-                            <h4 className="font-bold text-ink-900 text-sm mb-1">
-                              {card.title}
-                            </h4>
-                            <p className="text-xs text-ink-600 leading-relaxed">
-                              {card.desc}
-                            </p>
-                          </div>
+                {hospitalShowcaseCards.map((card) => (
+                  <div key={card.id} className="w-full flex-shrink-0 px-0.5">
+                    <div className={`rounded-xl overflow-hidden border ${card.borderClass} flex flex-col shadow-xs bg-white`}>
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                        <Image
+                          src={card.image}
+                          alt={card.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 380px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="p-4 flex flex-col justify-between min-h-[105px]">
+                        <div>
+                          <h4 className="font-bold text-ink-900 text-sm mb-1">
+                            {card.title}
+                          </h4>
+                          <p className="text-xs text-ink-600 leading-relaxed">
+                            {card.desc}
+                          </p>
                         </div>
                       </div>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -682,43 +690,32 @@ export default function Ownership() {
 
           {/* Desktop 3-Card Grid */}
           <div className="hidden md:grid md:grid-cols-3 gap-6">
-            {constructionCards.map((card) => {
-              const BadgeIcon = card.badgeIcon;
-              return (
-                <div
-                  key={card.id}
-                  className={`group rounded-xl overflow-hidden border ${card.borderClass} flex flex-col`}
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                    <Image
-                      src={card.image}
-                      alt={card.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                      {card.isLive ? (
-                        <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                      ) : BadgeIcon ? (
-                        <BadgeIcon className={`w-3.5 h-3.5 ${card.badgeColor}`} />
-                      ) : null}
-                      <span>{card.badgeText}</span>
-                    </div>
-                  </div>
-                  <div className="p-4 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h4 className="font-bold text-ink-900 text-sm mb-1">
-                        {card.title}
-                      </h4>
-                      <p className="text-xs text-ink-600 leading-relaxed">
-                        {card.desc}
-                      </p>
-                    </div>
+            {hospitalShowcaseCards.map((card) => (
+              <div
+                key={card.id}
+                className={`group rounded-xl overflow-hidden border ${card.borderClass} flex flex-col`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src={card.image}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 380px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-bold text-ink-900 text-sm mb-1">
+                      {card.title}
+                    </h4>
+                    <p className="text-xs text-ink-600 leading-relaxed">
+                      {card.desc}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
 
