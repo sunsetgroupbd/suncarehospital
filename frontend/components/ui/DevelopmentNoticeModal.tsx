@@ -215,39 +215,6 @@ export default function DevelopmentNoticeModal() {
             </div>
           </div>
 
-          {/* Halal Income Promo Banner inside Dev Notice */}
-          <div className="bg-surface-50 border border-gray-200 rounded-xl p-3 flex items-center justify-between gap-3 text-ink-900">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-11 h-11 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200 bg-white">
-                <Image
-                  src="/images/shareposterpoup.webp"
-                  alt="১ বিনিয়োগে ৪ হালাল আয়ের উৎস"
-                  fill
-                  sizes="44px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[10px] font-bold text-brand-green-700 uppercase tracking-wider">
-                  {isBn ? "বিশেষ মেগা অফার" : "Special Mega Offer"}
-                </div>
-                <div className="text-xs sm:text-sm font-bold text-ink-900 truncate">
-                  {isBn ? "১ বিনিয়োগে ৪ হালাল আয়ের উৎস" : "1 Investment, 4 Halal Income Streams"}
-                </div>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                handleClose();
-                window.dispatchEvent(new CustomEvent("open-halal-promo"));
-              }}
-              className="px-3 py-1.5 rounded-lg bg-brand-green-600 hover:bg-brand-green-700 text-white text-xs font-semibold whitespace-nowrap transition-colors flex-shrink-0 cursor-pointer"
-            >
-              {isBn ? "বিজ্ঞাপন দেখুন" : "View Offer"}
-            </button>
-          </div>
-
           {/* Contact Details Card */}
           <div className="bg-surface-50 border border-gray-100 rounded-lg p-3 sm:p-3.5 space-y-2 text-xs text-ink-700">
             <div className="flex items-start gap-2">

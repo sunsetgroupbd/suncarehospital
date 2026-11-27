@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { SITE, CONTACT, ADDRESS } from "@/lib/constants";
-import HalalIncomePromoModal from "@/components/ui/HalalIncomePromoModal";
 import { LanguageProvider } from "@/lib/LanguageContext";
 
 const poppins = Poppins({
@@ -270,7 +269,6 @@ export default function RootLayout({ children }: LayoutProps) {
       <body className="min-h-full flex flex-col antialiased bg-white text-ink-900 font-sans">
         <LanguageProvider>
           {children}
-          <HalalIncomePromoModal />
         </LanguageProvider>
       </body>
     </html>

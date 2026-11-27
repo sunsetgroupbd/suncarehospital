@@ -4,7 +4,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { RiPhoneFill, RiArrowUpLine, RiShieldCheckFill, RiMegaphoneFill } from "react-icons/ri";
+import { RiPhoneFill, RiArrowUpLine, RiShieldCheckFill } from "react-icons/ri";
 import { CONTACT } from "@/lib/constants";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -27,19 +27,6 @@ export default function FloatingButtons() {
 
   return (
     <>
-      {/* Floating Halal Promo Offer Button (Bottom Left) */}
-      <div className="fixed bottom-5 left-4 z-40 flex items-center">
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("open-halal-promo"))}
-          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-[#0B2518] text-white border border-brand-green-700/60 hover:bg-black font-semibold text-[11px] sm:text-xs shadow-md transition-colors cursor-pointer"
-          aria-label={lang === "bn" ? "১ বিনিয়োগে ৪ হালাল আয়" : "1 Invest 4 Halal Income"}
-        >
-          <RiMegaphoneFill className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" aria-hidden="true" />
-          <span>{lang === "bn" ? "১ বিনিয়োগে ৪ হালাল আয়" : "1 Invest 4 Halal Income"}</span>
-        </button>
-      </div>
-
       <div
         className="fixed bottom-5 right-4 z-50 flex flex-col gap-2.5 items-end"
         role="complementary"
