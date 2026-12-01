@@ -1,23 +1,35 @@
 "use client";
+
 // components/layout/Navbar.tsx
-// Clean, uncluttered executive navbar for Sun Care Hospital & Diagnostic Center Ltd.
-// Smooth sticky behavior without overlapping TopBar; balanced layout across all desktop widths.
+// Corporate sticky navigation with route-aware links and a mobile drawer.
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { RiMenuLine, RiCloseLine } from "react-icons/ri";
+import { usePathname } from "next/navigation";
+import { RiMenuLine, RiCloseLine, RiCalendarLine } from "react-icons/ri";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 import { useLanguage } from "@/lib/LanguageContext";
+import { sectionRoute } from "@/lib/navigation";
+
+function isNavActive(href: string, pathname: string): boolean {
+  if (href === "/") return pathname === "/";
+  if (href === "#about") return pathname === "/about";
+  if (href === "#departments") return pathname === "/departments";
+  if (href === "#ownership") return pathname === "/invest";
+  if (href === "#contact") return pathname === "/contact";
+  return false;
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
+  const pathname = usePathname();
 
   const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 30);
+    setScrolled(window.scrollY > 24);
   }, []);
 
   useEffect(() => {
@@ -40,27 +52,32 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  const bookAppointmentHref =
+    pathname === "/" || pathname === "/contact"
+      ? "#appointment"
+      : "/contact#appointment";
+
   return (
     <>
       <nav
         className={[
-          "sticky top-0 z-40 w-full transition-all duration-200",
+          "sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b transition-shadow duration-200",
           scrolled
-            ? "bg-white/98 backdrop-blur-md border-b border-gray-100 shadow-subtle"
-            : "bg-white border-b border-gray-100",
+            ? "border-surface-200 shadow-subtle"
+            : "border-surface-200/70",
         ].join(" ")}
         role="navigation"
         aria-label="Main navigation"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[72px]">
-            {/* Left: Brand Identity */}
+          <div className="flex items-center justify-between h-[72px] lg:h-[76px] gap-4">
+            {/* Brand */}
             <Link
               href="/"
               className="flex items-center gap-3 flex-shrink-0 group"
               aria-label={`${SITE.name} — Home`}
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0">
+              <span className="relative w-10 h-10 flex-shrink-0 rounded-xl bg-brand-green-50 ring-1 ring-brand-green-100 flex items-center justify-center p-1.5 group-hover:bg-brand-green-100 transition-colors">
                 <Image
                   src="/onlylogo.png"
                   alt={`${SITE.shortName} emblem`}
@@ -69,66 +86,69 @@ export default function Navbar() {
                   className="object-contain"
                   priority
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-brand-green-700 group-hover:text-brand-green-600 font-bold text-base sm:text-lg leading-tight tracking-tight transition-colors">
-                  Sun Care Hospital
+              </span>
+              <span className="flex flex-col">
+                <span className="text-brand-green-800 group-hover:text-brand-green-700 font-bold text-base sm:text-lg leading-tight tracking-tight transition-colors">
+                  {SITE.shortName}
                 </span>
-                <span className="text-ink-600 text-[11px] sm:text-xs font-medium leading-tight">
-                  & Diagnostic Center Ltd.
+                <span className="text-ink-600 text-[11px] font-medium leading-tight">
+                  &amp; Diagnostic Center Ltd.
                 </span>
-              </div>
+              </span>
             </Link>
 
-            {/* Center: Desktop Navigation Links (Properly spaced without clutter) */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+            {/* Desktop navigation */}
+            <div className="hidden lg:flex items-center gap-1 xl:gap-2">
               {NAV_LINKS.map((link) => {
-                const label = lang === "bn" && "labelBn" in link ? link.labelBn : link.label;
+                const label =
+                  lang === "bn" && "labelBn" in link ? link.labelBn : link.label;
+                const active = isNavActive(link.href, pathname);
                 const isOwnership = link.href === "#ownership";
 
-                if (isOwnership) {
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-green-50 text-brand-green-700 border border-brand-green-200/80 text-xs xl:text-sm font-bold hover:bg-brand-green-100 transition-colors"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-green-600" />
-                      <span>{label}</span>
-                    </a>
-                  );
-                }
-
                 return (
-                  <a
+                  <Link
                     key={link.href}
-                    href={link.href}
-                    className="text-[13px] xl:text-sm font-semibold text-ink-700 hover:text-brand-green-600 transition-colors py-1 whitespace-nowrap"
+                    href={sectionRoute(link.href)}
+                    className={[
+                      "relative inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap",
+                      active
+                        ? "text-brand-green-800 bg-brand-green-50"
+                        : "text-ink-700 hover:text-brand-green-700 hover:bg-surface-50",
+                      isOwnership && !active
+                        ? "ring-1 ring-brand-green-200/70"
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                   >
+                    {isOwnership && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-green-600" aria-hidden="true" />
+                    )}
                     {label}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
 
-            {/* Right: Primary Call to Action */}
+            {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              <Button href="#appointment" size="sm">
+              <Button href={bookAppointmentHref} size="sm">
+                <RiCalendarLine size={15} aria-hidden="true" />
                 {t.nav.bookAppointment}
               </Button>
             </div>
 
-            {/* Mobile Controls (Menu toggle & Quick language pill) */}
+            {/* Mobile controls */}
             <div className="flex items-center gap-2 lg:hidden">
               <button
                 type="button"
                 onClick={() => setLang(lang === "en" ? "bn" : "en")}
-                className="px-2 py-1 rounded-md bg-gray-100 border border-gray-200 text-xs font-bold text-brand-green-700 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-full bg-surface-100 ring-1 ring-surface-200 text-[11px] font-bold text-brand-green-800 cursor-pointer"
               >
                 {lang === "en" ? "বাংলা" : "EN"}
               </button>
-
               <button
+                type="button"
                 className="p-2 rounded-lg text-ink-900 hover:bg-surface-100 transition-colors cursor-pointer"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
@@ -136,9 +156,9 @@ export default function Navbar() {
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               >
                 {menuOpen ? (
-                  <RiCloseLine size={24} aria-hidden="true" />
+                  <RiCloseLine size={23} aria-hidden="true" />
                 ) : (
-                  <RiMenuLine size={24} aria-hidden="true" />
+                  <RiMenuLine size={23} aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -146,10 +166,10 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile drawer overlay */}
+      {/* Mobile overlay */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink-900/40 lg:hidden"
+          className="fixed inset-0 z-50 bg-brand-green-950/40 backdrop-blur-[2px] lg:hidden"
           onClick={() => setMenuOpen(false)}
           aria-hidden="true"
         />
@@ -162,29 +182,24 @@ export default function Navbar() {
         aria-modal="true"
         aria-label="Navigation menu"
         className={[
-          "fixed top-0 right-0 bottom-0 z-50 w-72 bg-white flex flex-col lg:hidden border-l border-gray-100",
-          "transition-transform duration-200 ease-in-out",
+          "fixed top-0 right-0 bottom-0 z-[60] w-[min(20rem,88vw)] bg-white flex flex-col lg:hidden shadow-elevated",
+          "transition-transform duration-200 ease-out",
           menuOpen ? "translate-x-0" : "translate-x-full",
         ].join(" ")}
       >
-        <div className="flex items-center justify-between p-5 border-b border-gray-100">
+        <div className="flex items-center justify-between p-5 border-b border-surface-200">
           <div className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 flex-shrink-0">
-              <Image
-                src="/onlylogo.png"
-                alt={SITE.shortName}
-                fill
-                sizes="32px"
-                className="object-contain"
-              />
-            </div>
-            <span className="text-brand-green-700 font-bold text-sm leading-tight">
-              Sun Care Hospital
+            <span className="relative w-9 h-9 rounded-lg bg-brand-green-50 ring-1 ring-brand-green-100 flex-shrink-0 p-1">
+              <Image src="/onlylogo.png" alt={SITE.shortName} fill sizes="36px" className="object-contain" />
+            </span>
+            <span className="text-brand-green-800 font-bold text-sm leading-tight">
+              {SITE.shortName}
             </span>
           </div>
           <button
+            type="button"
             onClick={() => setMenuOpen(false)}
-            className="p-1.5 rounded-md text-ink-600 hover:bg-surface-100 transition-colors"
+            className="p-1.5 rounded-md text-ink-600 hover:bg-surface-100 transition-colors cursor-pointer"
             aria-label="Close navigation menu"
           >
             <RiCloseLine size={20} aria-hidden="true" />
@@ -194,34 +209,41 @@ export default function Navbar() {
         <nav className="flex-1 p-5 overflow-y-auto">
           <ul className="space-y-1">
             {NAV_LINKS.map((link) => {
-              const label = lang === "bn" && "labelBn" in link ? link.labelBn : link.label;
+              const label =
+                lang === "bn" && "labelBn" in link ? link.labelBn : link.label;
+              const active = isNavActive(link.href, pathname);
+
               return (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="block px-3.5 py-2.5 rounded-lg text-ink-900 font-medium hover:bg-brand-green-100 hover:text-brand-green-800 transition-colors text-sm"
+                  <Link
+                    href={sectionRoute(link.href)}
                     onClick={() => setMenuOpen(false)}
+                    className={[
+                      "block px-3.5 py-3 rounded-lg font-medium text-sm transition-colors",
+                      active
+                        ? "bg-brand-green-50 text-brand-green-800"
+                        : "text-ink-900 hover:bg-surface-50 hover:text-brand-green-700",
+                    ].join(" ")}
                   >
                     {label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
           </ul>
 
-          {/* Drawer Language Switcher */}
-          <div className="mt-6 pt-5 border-t border-gray-100">
-            <div className="text-xs font-semibold text-ink-500 mb-2">
+          <div className="mt-7 pt-5 border-t border-surface-200">
+            <div className="text-xs font-semibold text-ink-600 mb-2">
               {lang === "bn" ? "ভাষা পরিবর্তন করুন" : "Select Language"}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`py-2 text-xs font-bold rounded-lg border text-center transition-colors cursor-pointer ${
+                className={`py-2 text-xs font-bold rounded-lg ring-1 text-center transition-colors cursor-pointer ${
                   lang === "en"
-                    ? "bg-brand-green-600 text-white border-brand-green-600"
-                    : "bg-gray-50 text-ink-700 border-gray-200"
+                    ? "bg-brand-green-700 text-white ring-brand-green-700"
+                    : "bg-white text-ink-700 ring-surface-200 hover:bg-surface-50"
                 }`}
               >
                 English
@@ -229,10 +251,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("bn")}
-                className={`py-2 text-xs font-bold rounded-lg border text-center transition-colors cursor-pointer ${
+                className={`py-2 text-xs font-bold rounded-lg ring-1 text-center transition-colors cursor-pointer ${
                   lang === "bn"
-                    ? "bg-brand-green-600 text-white border-brand-green-600"
-                    : "bg-gray-50 text-ink-700 border-gray-200"
+                    ? "bg-brand-green-700 text-white ring-brand-green-700"
+                    : "bg-white text-ink-700 ring-surface-200 hover:bg-surface-50"
                 }`}
               >
                 বাংলা
@@ -241,8 +263,14 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <div className="p-5 border-t border-gray-100">
-          <Button href="#appointment" className="w-full" size="sm">
+        <div className="p-5 border-t border-surface-200">
+          <Button
+            href={bookAppointmentHref}
+            className="w-full"
+            size="md"
+            onClick={() => setMenuOpen(false)}
+          >
+            <RiCalendarLine size={16} aria-hidden="true" />
             {t.nav.bookAppointment}
           </Button>
         </div>

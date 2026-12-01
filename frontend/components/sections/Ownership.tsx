@@ -14,7 +14,6 @@ import {
   RiEyeLine,
   RiCloseLine,
   RiMapPin2Fill,
-  RiDownload2Fill,
   RiFilePdfFill,
   RiArrowLeftSLine,
   RiArrowRightSLine,
@@ -73,7 +72,7 @@ export default function Ownership() {
         lang === "bn"
           ? "আধুনিক কাঁচের ফেসাড, রুফটপ গার্ডেন এবং ১০০+ শয্যা বিশিষ্ট আন্তর্জাতিক মানের হাসপাতাল।"
           : "Modern glass curtain facade, rooftop canopy, and 100+ hospital beds.",
-      borderClass: "border-gray-200 bg-surface-50",
+      borderClass: "ring-surface-200 bg-white",
     },
     {
       id: "entrance",
@@ -84,7 +83,7 @@ export default function Ownership() {
         lang === "bn"
           ? "৪০ ফুট এভিনিউ রোডে সরাসরি অ্যাম্বুলেন্স র‌্যাম্প ও নান্দনিক ড্রাইভওয়ে প্রবেশমুখ।"
           : "40-ft avenue road access with direct emergency ambulance ramp and grand reception.",
-      borderClass: "border-gray-200 bg-surface-50",
+      borderClass: "ring-surface-200 bg-white",
     },
     {
       id: "live",
@@ -95,14 +94,14 @@ export default function Ownership() {
         lang === "bn"
           ? "বসিলা গার্ডেন সিটির নিজস্ব জমিতে প্রতিষ্ঠিত ১০+ তলা আধুনিক হাসপাতাল কমপ্লেক্স।"
           : "10+ story reinforced multi-specialty hospital complex established on verified hospital land.",
-      borderClass: "border-gray-200 bg-surface-50",
+      borderClass: "ring-surface-200 bg-white",
     },
   ];
 
   return (
     <section
       id="ownership"
-      className="py-16 sm:py-20 lg:py-24 bg-surface-50 relative overflow-hidden"
+      className="py-20 md:py-28 bg-surface-50 relative overflow-hidden"
       aria-labelledby="ownership-heading"
     >
       {/* Decorative SVG background shapes */}
@@ -167,7 +166,7 @@ export default function Ownership() {
 
           <h2
             id="ownership-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-900 tracking-tight leading-snug mb-4"
+            className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-ink-900 tracking-tight leading-tight mb-4"
           >
             {ownership.headline}
           </h2>
@@ -189,7 +188,7 @@ export default function Ownership() {
           </div>
 
           {/* Always-Visible Official Membership Packages Flyer Graphic */}
-          <div className="mb-10 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-elevated p-3 sm:p-5 max-w-5xl mx-auto">
+          <div className="mb-10 rounded-2xl overflow-hidden ring-1 ring-surface-200 bg-white shadow-elevated p-3 sm:p-5 max-w-5xl mx-auto">
             <div className="relative w-full aspect-[1909/824] rounded-xl overflow-hidden bg-gray-50">
               <Image
                 src="/images/Sun Care Hospital Membership Packages.webp"
@@ -200,7 +199,7 @@ export default function Ownership() {
                 priority
               />
             </div>
-            <div className="mt-3 text-center sm:text-left text-xs text-ink-600 px-1 pt-1 border-t border-gray-100">
+            <div className="mt-3 text-center sm:text-left text-xs text-ink-600 px-1 pt-1 border-t border-surface-200">
               <span className="font-medium">
                 {lang === "bn"
                   ? "সান কেয়ার হাসপাতাল অনুমোদিত মেম্বারশিপ কার্ড ও শেয়ার প্যাকেজসমূহ"
@@ -210,36 +209,32 @@ export default function Ownership() {
           </div>
 
           {/* Package Details Cards - 2 in a row on mobile, 4 in a row on desktop */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {ownership.packages.map((pkg) => {
               const isPlatinum = pkg.id === "platinum";
               const isGold = pkg.id === "gold";
               const isSilver = pkg.id === "silver";
 
               const tierBadgeClass = isPlatinum
-                ? "bg-slate-900 text-amber-300 border-slate-700"
+                ? "bg-brand-green-900 text-amber-200 border-brand-green-800"
                 : isGold
-                ? "bg-amber-500 text-white border-amber-600"
+                ? "bg-amber-100 text-amber-800 border-amber-200"
                 : isSilver
-                ? "bg-slate-600 text-white border-slate-700"
-                : "bg-[#8C532B] text-white border-[#734321]";
+                ? "bg-surface-100 text-ink-700 border-surface-200"
+                : "bg-orange-50 text-orange-800 border-orange-200";
 
               const cardBorderClass = isPlatinum
-                ? "border-slate-800 shadow-elevated ring-1 ring-slate-900/10"
-                : isGold
-                ? "border-amber-300 shadow-subtle hover:border-amber-400"
-                : isSilver
-                ? "border-slate-200 shadow-subtle hover:border-slate-400"
-                : "border-amber-900/20 shadow-subtle hover:border-amber-900/40";
+                ? "ring-2 ring-brand-green-700 shadow-elevated"
+                : "ring-1 ring-surface-200 shadow-subtle hover:ring-brand-green-300 hover:shadow-elevated";
 
               return (
                 <div
                   key={pkg.id}
-                  className={`relative rounded-xl bg-white border transition-all duration-200 flex flex-col justify-between overflow-hidden ${cardBorderClass}`}
+                  className={`relative rounded-2xl bg-white transition-all duration-200 flex flex-col justify-between overflow-hidden ${cardBorderClass}`}
                 >
                   {/* Top Popular Badge for Platinum */}
                   {isPlatinum && (
-                    <div className="bg-slate-900 text-amber-300 text-[10px] sm:text-[11px] font-bold text-center py-1 sm:py-1.5 tracking-wider uppercase border-b border-slate-800">
+                    <div className="bg-brand-green-900 text-amber-200 text-[10px] sm:text-[11px] font-bold text-center py-1.5 tracking-wider uppercase border-b border-brand-green-800">
                       ★ {lang === "bn" ? "সর্বোচ্চ সুবিধা" : "Most Popular"}
                     </div>
                   )}
@@ -275,7 +270,7 @@ export default function Ownership() {
                       </div>
 
                       {/* Price, Booking and Remaining Breakdown */}
-                      <div className="space-y-1 sm:space-y-1.5 py-2 sm:py-2.5 px-2 sm:px-3 bg-surface-50 rounded-lg border border-gray-100 text-[11px] sm:text-xs mb-3 sm:mb-4">
+                      <div className="space-y-1 sm:space-y-1.5 py-2 sm:py-2.5 px-2 sm:px-3 bg-surface-50 rounded-lg ring-1 ring-surface-200 text-[11px] sm:text-xs mb-3 sm:mb-4">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
                           <span className="text-ink-600 text-[10px] sm:text-xs font-medium">
                             {lang === "bn" ? "প্যাকেজ মূল্য:" : "Package Price:"}
@@ -336,10 +331,10 @@ export default function Ownership() {
                     {/* Booking CTA Button */}
                     <a
                       href={`tel:${CONTACT.phone1Raw}`}
-                      className={`w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors mt-auto ${
+                      className={`w-full py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors mt-auto ${
                         isPlatinum
-                          ? "bg-slate-900 hover:bg-slate-800 text-amber-300"
-                          : "bg-brand-green-600 hover:bg-brand-green-700 text-white"
+                          ? "bg-brand-green-900 hover:bg-brand-green-800 text-amber-200"
+                          : "bg-brand-green-700 hover:bg-brand-green-800 text-white"
                       }`}
                     >
                       <RiPhoneFill className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -360,7 +355,7 @@ export default function Ownership() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Pillar 1: At-Cost Healthcare */}
-            <Card hover className="p-6 bg-white border border-gray-100 flex flex-col justify-between">
+            <Card hover className="p-6 bg-white ring-1 ring-surface-200 flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-brand-green-50 border border-brand-green-100 flex items-center justify-center text-brand-green-600 mb-4">
                   <RiUserSharedFill className="w-6 h-6" />
@@ -379,7 +374,7 @@ export default function Ownership() {
             </Card>
 
             {/* Pillar 2: Annual Profit Sharing */}
-            <Card hover className="p-6 bg-white border border-gray-100 flex flex-col justify-between">
+            <Card hover className="p-6 bg-white ring-1 ring-surface-200 flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-brand-green-50 border border-brand-green-100 flex items-center justify-center text-brand-green-600 mb-4">
                   <TbCurrencyTaka className="w-7 h-7 stroke-[2.2]" />
@@ -398,7 +393,7 @@ export default function Ownership() {
             </Card>
 
             {/* Pillar 3: Saf-Kabala Deed Ownership */}
-            <Card hover className="p-6 bg-white border border-gray-100 flex flex-col justify-between">
+            <Card hover className="p-6 bg-white ring-1 ring-surface-200 flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-brand-green-50 border border-brand-green-100 flex items-center justify-center text-brand-green-600 mb-4">
                   <RiBuilding4Fill className="w-6 h-6" />
@@ -419,7 +414,7 @@ export default function Ownership() {
         </div>
 
         {/* Tangible Real Estate & Hospital Infrastructure Showcase */}
-        <div className="mb-14 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 lg:p-10 shadow-subtle">
+        <div className="mb-14 bg-white rounded-2xl ring-1 ring-surface-200 p-6 sm:p-8 lg:p-10 shadow-subtle">
           <div className="max-w-3xl mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-green-50 text-brand-green-800 text-xs font-bold border border-brand-green-200 mb-2.5">
               <RiBuilding4Fill className="w-3.5 h-3.5 text-brand-green-600" />
@@ -452,7 +447,7 @@ export default function Ownership() {
               >
                 {hospitalShowcaseCards.map((card) => (
                   <div key={card.id} className="w-full flex-shrink-0 px-0.5">
-                    <div className={`rounded-xl overflow-hidden border ${card.borderClass} flex flex-col shadow-xs bg-white`}>
+                    <div className={`rounded-xl overflow-hidden ring-1 ${card.borderClass} flex flex-col shadow-xs bg-white`}>
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
                         <Image
                           src={card.image}
@@ -486,7 +481,7 @@ export default function Ownership() {
                   setIsProgressPaused(true);
                   setActiveProgressSlide((prev) => (prev - 1 + 3) % 3);
                 }}
-                className="w-8 h-8 rounded-full border border-gray-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
+                className="w-8 h-8 rounded-full ring-1 ring-surface-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
                 aria-label="Previous image"
               >
                 <RiArrowLeftSLine size={20} />
@@ -517,7 +512,7 @@ export default function Ownership() {
                   setIsProgressPaused(true);
                   setActiveProgressSlide((prev) => (prev + 1) % 3);
                 }}
-                className="w-8 h-8 rounded-full border border-gray-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
+                className="w-8 h-8 rounded-full ring-1 ring-surface-200 bg-white flex items-center justify-center text-ink-700 shadow-xs active:scale-95 transition-transform cursor-pointer"
                 aria-label="Next image"
               >
                 <RiArrowRightSLine size={20} />
@@ -530,7 +525,7 @@ export default function Ownership() {
             {hospitalShowcaseCards.map((card) => (
               <div
                 key={card.id}
-                className={`group rounded-xl overflow-hidden border ${card.borderClass} flex flex-col`}
+                className={`group rounded-xl overflow-hidden ring-1 ${card.borderClass} flex flex-col`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
                   <Image
@@ -557,7 +552,7 @@ export default function Ownership() {
         </div>
 
         {/* Guaranteed Services Strip */}
-        <div className="bg-white rounded-xl border border-gray-100 p-6 sm:p-8 mb-12 shadow-subtle">
+        <div className="bg-white rounded-xl ring-1 ring-surface-200 p-6 sm:p-8 mb-12 shadow-subtle">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 pb-6 border-b border-gray-100">
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-ink-900 mb-1">
@@ -576,7 +571,7 @@ export default function Ownership() {
                 href="/sun-care-brochure.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-green-600 hover:bg-brand-green-700 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs cursor-pointer flex-shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-green-700 hover:bg-brand-green-800 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer flex-shrink-0"
                 title={lang === "bn" ? "অফিসিয়াল ব্রোশিওর দেখুন (PDF)" : "View Official Brochure (PDF)"}
               >
                 <RiFilePdfFill className="w-4 h-4 text-red-300" />
@@ -587,7 +582,7 @@ export default function Ownership() {
               <button
                 type="button"
                 onClick={() => setLeafletOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-100 hover:bg-surface-200 text-xs sm:text-sm font-semibold text-ink-900 transition-colors border border-gray-200 cursor-pointer flex-shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-100 hover:bg-surface-200 text-xs sm:text-sm font-semibold text-ink-900 transition-colors ring-1 ring-surface-200 cursor-pointer flex-shrink-0"
               >
                 <RiEyeLine className="w-4 h-4 text-brand-green-600" />
                 <span>{ownership.viewLeaflet}</span>
@@ -599,7 +594,7 @@ export default function Ownership() {
             {ownership.services.map((service, index) => (
               <div
                 key={index}
-                className="flex items-center gap-3 p-3 rounded-lg bg-surface-50 border border-gray-100"
+                className="flex items-center gap-3 p-3 rounded-lg bg-surface-50 ring-1 ring-surface-200"
               >
                 <div className="w-8 h-8 rounded-lg bg-brand-green-100 flex items-center justify-center text-brand-green-700 flex-shrink-0">
                   <RiCheckboxCircleFill className="w-4 h-4" />
@@ -613,7 +608,7 @@ export default function Ownership() {
         </div>
 
         {/* Consultation Call Banner */}
-        <div className="rounded-xl bg-[#0B2518] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-2xl bg-brand-green-950 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-bold mb-2">
               {ownership.ctaTitle}
@@ -630,7 +625,7 @@ export default function Ownership() {
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <a
               href={`tel:${CONTACT.phone1Raw}`}
-              className="inline-flex items-center justify-center gap-2 bg-brand-green-600 hover:bg-brand-green-700 text-white text-sm font-semibold py-3 px-6 rounded-lg transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-brand-green-700 hover:bg-brand-green-800 text-white text-sm font-semibold py-3 px-6 rounded-lg transition-colors"
             >
               <RiPhoneFill className="w-4 h-4" />
               <span>{CONTACT.phone1}</span>
@@ -705,7 +700,7 @@ export default function Ownership() {
                 </a>
                 <a
                   href={`tel:${CONTACT.phone1Raw}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-green-600 hover:bg-brand-green-700 text-white font-semibold rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-green-700 hover:bg-brand-green-800 text-white font-semibold rounded-lg transition-colors"
                 >
                   <RiPhoneFill className="w-3.5 h-3.5" />
                   <span>{lang === "bn" ? "ইনভেস্টমেন্ট ডেস্কে কল করুন" : "Call Investment Desk"}</span>

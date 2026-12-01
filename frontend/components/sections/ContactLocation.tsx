@@ -1,4 +1,5 @@
 "use client";
+
 // components/sections/ContactLocation.tsx
 import Image from "next/image";
 import { RiMapPin2Fill, RiPhoneFill, RiCompass3Fill, RiFacebookCircleFill } from "react-icons/ri";
@@ -18,35 +19,28 @@ export default function ContactLocation() {
       aria-labelledby="contact-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section header */}
-        <div className="text-center mb-16 md:mb-20 flex flex-col items-center gap-3">
+        <div className="max-w-2xl mx-auto text-center mb-12 md:mb-16 flex flex-col items-center gap-4">
           <SectionTag>{t.contact.tag}</SectionTag>
           <h2
             id="contact-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-900 max-w-2xl tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-ink-900"
           >
             {t.contact.headline}
           </h2>
-          <p className="text-ink-600 text-base max-w-2xl leading-relaxed">
-            {t.contact.sub}
-          </p>
+          <p className="text-ink-600 text-base leading-relaxed">{t.contact.sub}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
-          {/* Left: Contact Info (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            
-            {/* Address card */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 border border-gray-100 shadow-subtle">
-              <h3 className="text-xs font-bold text-ink-600 uppercase tracking-widest mb-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Contact details */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <div className="bg-white rounded-2xl p-6 ring-1 ring-surface-200 shadow-subtle">
+              <h3 className="text-[11px] font-bold text-ink-600 uppercase tracking-[0.16em] mb-4">
                 {t.contact.addressLabel}
               </h3>
               <div className="flex gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-brand-green-100 text-brand-green-700 flex items-center justify-center flex-shrink-0">
+                <span className="w-10 h-10 rounded-lg bg-brand-green-50 text-brand-green-700 flex items-center justify-center flex-shrink-0">
                   <RiMapPin2Fill size={20} aria-hidden="true" />
-                </div>
+                </span>
                 <address className="not-italic text-ink-900 text-sm leading-relaxed">
                   <strong>{ADDRESS.line1}</strong>
                   <br />
@@ -56,27 +50,20 @@ export default function ContactLocation() {
                 </address>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-gray-100">
-                <Button
-                  href={mapsDirections}
-                  external
-                  size="sm"
-                  variant="outline"
-                  className="w-full"
-                >
+              <div className="mt-5 pt-5 border-t border-surface-200">
+                <Button href={mapsDirections} size="sm" variant="outline" className="w-full">
                   <RiCompass3Fill size={16} aria-hidden="true" />
                   <span>{t.contact.directionsBtn}</span>
                 </Button>
               </div>
             </div>
 
-            {/* Phone lines card */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 border border-gray-100 shadow-subtle flex flex-col gap-4">
-              <h3 className="text-xs font-bold text-ink-600 uppercase tracking-widest">
+            <div className="bg-white rounded-2xl p-6 ring-1 ring-surface-200 shadow-subtle flex flex-col gap-4">
+              <h3 className="text-[11px] font-bold text-ink-600 uppercase tracking-[0.16em]">
                 {t.contact.phoneLabel}
               </h3>
-              
-              <div className="flex items-center justify-between gap-4 p-3.5 rounded-lg bg-brand-green-50 border border-brand-green-100">
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-brand-green-50 ring-1 ring-brand-green-100">
                 <div className="flex items-center gap-3">
                   <RiPhoneFill size={18} className="text-brand-green-700 flex-shrink-0" aria-hidden="true" />
                   <div>
@@ -89,7 +76,7 @@ export default function ContactLocation() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-3.5 rounded-lg bg-surface-50 border border-gray-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-surface-50 ring-1 ring-surface-200">
                 <div className="flex items-center gap-3">
                   <RiPhoneFill size={18} className="text-ink-600 flex-shrink-0" aria-hidden="true" />
                   <div>
@@ -97,43 +84,32 @@ export default function ContactLocation() {
                     <div className="text-sm font-bold text-ink-900">{CONTACT.phone2}</div>
                   </div>
                 </div>
-                <Button
-                  href={`tel:${CONTACT.phone2Raw}`}
-                  size="sm"
-                  variant="outline"
-                >
+                <Button href={`tel:${CONTACT.phone2Raw}`} size="sm" variant="outline">
                   {t.contact.callBtn}
                 </Button>
               </div>
             </div>
 
-            {/* Social card */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 border border-gray-100 shadow-subtle flex items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl p-6 ring-1 ring-surface-200 shadow-subtle flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-emerald-50 text-brand-green-700 flex items-center justify-center flex-shrink-0">
-                  <RiFacebookCircleFill size={24} aria-hidden="true" />
-                </div>
+                <span className="w-10 h-10 rounded-lg bg-brand-green-50 text-brand-green-700 flex items-center justify-center flex-shrink-0">
+                  <RiFacebookCircleFill size={23} aria-hidden="true" />
+                </span>
                 <div>
                   <div className="text-xs font-bold text-ink-900">{t.contact.followLabel}</div>
                   <div className="text-xs text-ink-600">fb.com/suncarehospital</div>
                 </div>
               </div>
-              <Button
-                href={CONTACT.facebook}
-                external
-                size="sm"
-                variant="outline"
-              >
+              <Button href={CONTACT.facebook} external size="sm" variant="outline">
                 Visit Page
               </Button>
             </div>
-
           </div>
 
-          {/* Right: Interactive Map (7 cols) */}
+          {/* Map */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-xl p-3 border border-gray-100 shadow-subtle">
-              <div className="relative w-full h-80 sm:h-96 md:h-[440px] rounded-lg overflow-hidden bg-surface-100">
+            <div className="bg-white rounded-2xl p-3 ring-1 ring-surface-200 shadow-subtle">
+              <div className="relative w-full h-80 sm:h-96 lg:h-[440px] rounded-xl overflow-hidden bg-surface-100">
                 <iframe
                   src={ADDRESS.mapEmbed}
                   width="100%"
@@ -147,23 +123,21 @@ export default function ContactLocation() {
                 />
               </div>
 
-              {/* Map footer helper */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-3 text-xs text-ink-600">
                 <span>Bosila Garden City, Mohammadpur, Dhaka-1207</span>
                 <a
                   href={mapsDirections}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand-green-700 hover:text-brand-green-800 font-semibold"
+                  className="text-brand-green-700 hover:text-brand-green-900 font-semibold"
                 >
                   Open in Google Maps &rarr;
                 </a>
               </div>
             </div>
 
-            {/* Entrance Landmark Preview Card */}
-            <div className="mt-4 bg-white rounded-xl border border-gray-100 shadow-subtle p-3.5 flex flex-col sm:flex-row items-center gap-4">
-              <div className="relative w-full sm:w-48 h-32 rounded-lg overflow-hidden flex-shrink-0 bg-slate-900 border border-gray-200">
+            <div className="mt-4 bg-white rounded-2xl ring-1 ring-surface-200 shadow-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
+              <div className="relative w-full sm:w-48 h-32 rounded-xl overflow-hidden flex-shrink-0 bg-brand-green-950 ring-1 ring-surface-200">
                 <Image
                   src="/images/Suncare hospital close view.webp"
                   alt="Sun Care Hospital Front Entrance on 40 Feet Avenue Road"
@@ -173,10 +147,10 @@ export default function ContactLocation() {
                 />
               </div>
               <div className="flex-1 min-w-0 text-left">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-green-800 bg-brand-green-50 px-2 py-0.5 rounded border border-brand-green-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-green-800 bg-brand-green-50 px-2 py-0.5 rounded-md ring-1 ring-brand-green-100">
                   {lang === "bn" ? "হাসপাতাল ল্যান্ডমার্ক" : "Facility Landmark"}
                 </span>
-                <h4 className="text-sm font-bold text-ink-900 mt-1">
+                <h4 className="text-sm font-bold text-ink-900 mt-1.5">
                   {lang === "bn" ? "সান কেয়ার হাসপাতাল প্রধান প্রবেশদ্বার ও রিসেপশন" : "Main Hospital Entrance & Reception"}
                 </h4>
                 <p className="text-xs text-ink-600 mt-1 leading-relaxed">
@@ -187,7 +161,6 @@ export default function ContactLocation() {
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

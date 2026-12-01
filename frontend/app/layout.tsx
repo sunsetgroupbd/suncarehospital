@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
+import { Inter, Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { SITE, CONTACT, ADDRESS } from "@/lib/constants";
 import { LanguageProvider } from "@/lib/LanguageContext";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
   display: "swap",
+  variable: "--font-inter",
 });
 
 const hindSiliguri = Hind_Siliguri({
@@ -259,7 +258,7 @@ interface LayoutProps {
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang="en" className={`${poppins.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} h-full`}>
       <head>
         <script
           type="application/ld+json"

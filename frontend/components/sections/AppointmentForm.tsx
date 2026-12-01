@@ -29,13 +29,13 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const inputClasses = [
-  "w-full px-4 py-3 rounded-lg border border-gray-200",
-  "text-ink-900 text-sm placeholder-ink-400",
-  "focus:outline-none focus:ring-2 focus:ring-brand-green-500 focus:border-transparent",
-  "transition-colors duration-150 bg-white",
+  "w-full px-4 py-3 rounded-lg bg-white ring-1 ring-surface-200",
+  "text-ink-900 text-sm placeholder:text-ink-400",
+  "focus:outline-none focus:ring-2 focus:ring-brand-green-600",
+  "transition-shadow duration-150",
 ].join(" ");
 
-const labelClasses = "block text-sm font-semibold text-ink-900 mb-1.5";
+const labelClasses = "block text-sm font-semibold text-ink-900 mb-2";
 
 export default function AppointmentForm() {
   const { t } = useLanguage();
@@ -67,10 +67,10 @@ export default function AppointmentForm() {
         aria-labelledby="appointment-heading"
       >
         <div className="max-w-xl mx-auto px-4 sm:px-6 text-center">
-          <div className="bg-white rounded-xl p-10 border border-gray-100 shadow-subtle flex flex-col items-center gap-6">
-            <div className="w-16 h-16 rounded-full bg-brand-green-100 text-brand-green-700 flex items-center justify-center">
+          <div className="bg-white rounded-2xl p-10 ring-1 ring-surface-200 shadow-subtle flex flex-col items-center gap-6">
+            <span className="w-16 h-16 rounded-full bg-brand-green-100 text-brand-green-700 flex items-center justify-center">
               <RiCheckboxCircleFill size={36} aria-hidden="true" />
-            </div>
+            </span>
             <div>
               <h2 className="text-2xl font-bold text-ink-900 mb-2">
                 {t.appointment.successTitle}
@@ -98,108 +98,64 @@ export default function AppointmentForm() {
   return (
     <section
       id="appointment"
-      className="relative py-20 md:py-28 bg-white overflow-hidden"
+      className="py-20 md:py-28 bg-surface-50"
       aria-labelledby="appointment-heading"
     >
-      {/* Decorative SVG background shapes */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden -z-0">
-        <div className="absolute top-10 right-10 w-96 h-96 bg-brand-green-50/80 rounded-full blur-3xl" />
-
-        {/* Soft Grid Matrix Accent */}
-        <svg
-          className="absolute -top-10 -right-10 w-72 h-72 text-brand-green-600/[0.04]"
-          viewBox="0 0 200 200"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern id="appointment-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.5" fill="currentColor" />
-            </pattern>
-          </defs>
-          <rect width="200" height="200" fill="url(#appointment-dots)" />
-        </svg>
-
-        {/* Abstract organic curve on bottom-left */}
-        <svg
-          className="absolute -bottom-20 -left-20 w-96 h-96 text-brand-green-600/[0.03]"
-          viewBox="0 0 400 400"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path
-            d="M 50,200 C 50,90 90,50 200,50 C 310,50 350,90 350,200 C 350,310 310,350 200,350 C 90,350 50,310 50,200 Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeDasharray="8 8"
-          />
-        </svg>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left: Info */}
+          {/* Info */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="inline-flex">
-              <SectionTag>{t.appointment.tag}</SectionTag>
-            </div>
-            
+            <SectionTag>{t.appointment.tag}</SectionTag>
+
             <h2
               id="appointment-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-900 leading-tight tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-ink-900 leading-tight"
             >
               {t.appointment.headline}
             </h2>
-            
+
             <p className="text-ink-600 text-base leading-relaxed">
               {t.appointment.sub}
             </p>
 
             <div className="space-y-4 pt-2">
-              <div className="flex gap-3.5 items-start p-4 rounded-xl bg-surface-50 border border-gray-100 shadow-subtle">
-                <div className="w-10 h-10 rounded-lg bg-brand-green-100 text-brand-green-700 flex items-center justify-center flex-shrink-0">
-                  <RiCalendarFill size={20} aria-hidden="true" />
+              {[
+                {
+                  icon: RiCalendarFill,
+                  title: "Prompt Scheduling",
+                  body: "Select date and clinical department for quick doctor confirmation.",
+                },
+                {
+                  icon: RiPhoneFill,
+                  title: "Telephone Verification",
+                  body: "Our clinical desk calls to confirm room number and schedule.",
+                },
+                {
+                  icon: RiHospitalFill,
+                  title: "Full Diagnostics Integrated",
+                  body: "Pathology tests and diagnostic imaging conducted on-site.",
+                },
+              ].map(({ icon: Icon, title, body }) => (
+                <div
+                  key={title}
+                  className="flex gap-4 items-start p-4 rounded-xl bg-white ring-1 ring-surface-200 shadow-subtle"
+                >
+                  <span className="w-10 h-10 rounded-lg bg-brand-green-50 text-brand-green-700 flex items-center justify-center flex-shrink-0">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-ink-900 font-bold text-sm">{title}</h3>
+                    <p className="text-ink-600 text-xs leading-relaxed mt-1">{body}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-ink-900 font-bold text-sm">Prompt Scheduling</h3>
-                  <p className="text-ink-600 text-xs leading-relaxed">Select date and clinical department for quick doctor confirmation.</p>
-                </div>
-              </div>
-
-              <div className="flex gap-3.5 items-start p-4 rounded-xl bg-surface-50 border border-gray-100 shadow-subtle">
-                <div className="w-10 h-10 rounded-lg bg-brand-green-100 text-brand-green-700 flex items-center justify-center flex-shrink-0">
-                  <RiPhoneFill size={20} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-ink-900 font-bold text-sm">Telephone Verification</h3>
-                  <p className="text-ink-600 text-xs leading-relaxed">Our clinical desk calls to confirm room number and schedule.</p>
-                </div>
-              </div>
-
-              <div className="flex gap-3.5 items-start p-4 rounded-xl bg-surface-50 border border-gray-100 shadow-subtle">
-                <div className="w-10 h-10 rounded-lg bg-brand-green-100 text-brand-green-700 flex items-center justify-center flex-shrink-0">
-                  <RiHospitalFill size={20} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-ink-900 font-bold text-sm">Full Diagnostics Integrated</h3>
-                  <p className="text-ink-600 text-xs leading-relaxed">Pathology tests and diagnostic imaging conducted on-site.</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Right: Solid Clean Form with rounded-xl */}
-          <div className="lg:col-span-7 bg-surface-50 rounded-xl p-6 sm:p-10 border border-gray-100 shadow-subtle">
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              noValidate
-              aria-label="Appointment request form"
-            >
+          {/* Form */}
+          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-9 ring-1 ring-surface-200 shadow-elevated">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Appointment request form">
               <div className="space-y-5">
-                {/* Name */}
                 <div>
                   <label htmlFor="name" className={labelClasses}>
                     {t.appointment.fields.name} <span className="text-brand-red-500">*</span>
@@ -215,13 +171,12 @@ export default function AppointmentForm() {
                     {...register("name")}
                   />
                   {errors.name && (
-                    <p id="name-error" className="mt-1.5 text-xs text-brand-red-500 font-medium" role="alert">
+                    <p id="name-error" className="mt-1.5 text-xs text-brand-red-600 font-medium" role="alert">
                       {errors.name.message}
                     </p>
                   )}
                 </div>
 
-                {/* Phone & Date */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="phone" className={labelClasses}>
@@ -238,7 +193,7 @@ export default function AppointmentForm() {
                       {...register("phone")}
                     />
                     {errors.phone && (
-                      <p id="phone-error" className="mt-1.5 text-xs text-brand-red-500 font-medium" role="alert">
+                      <p id="phone-error" className="mt-1.5 text-xs text-brand-red-600 font-medium" role="alert">
                         {errors.phone.message}
                       </p>
                     )}
@@ -262,14 +217,13 @@ export default function AppointmentForm() {
                       {...register("date")}
                     />
                     {errors.date && (
-                      <p id="date-error" className="mt-1.5 text-xs text-brand-red-500 font-medium" role="alert">
+                      <p id="date-error" className="mt-1.5 text-xs text-brand-red-600 font-medium" role="alert">
                         {errors.date.message}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Department */}
                 <div>
                   <label htmlFor="department" className={labelClasses}>
                     {t.appointment.fields.department} <span className="text-brand-red-500">*</span>
@@ -292,13 +246,12 @@ export default function AppointmentForm() {
                     ))}
                   </select>
                   {errors.department && (
-                    <p id="dept-error" className="mt-1.5 text-xs text-brand-red-500 font-medium" role="alert">
+                    <p id="dept-error" className="mt-1.5 text-xs text-brand-red-600 font-medium" role="alert">
                       {errors.department.message}
                     </p>
                   )}
                 </div>
 
-                {/* Message */}
                 <div>
                   <label htmlFor="message" className={labelClasses}>
                     {t.appointment.fields.message}
@@ -312,7 +265,6 @@ export default function AppointmentForm() {
                   />
                 </div>
 
-                {/* Submit button */}
                 <Button
                   type="submit"
                   className="w-full mt-2"
@@ -326,7 +278,6 @@ export default function AppointmentForm() {
               </div>
             </form>
           </div>
-
         </div>
       </div>
     </section>

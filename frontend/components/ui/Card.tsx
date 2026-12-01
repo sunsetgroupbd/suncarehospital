@@ -15,9 +15,10 @@ export default function Card({
   return (
     <div
       className={[
-        "bg-white rounded-xl border border-gray-100 shadow-subtle",
+        "bg-white rounded-2xl border border-surface-200 shadow-subtle",
         !hasPadding && "p-6",
-        hover && "transition-colors duration-200 hover:border-brand-green-500",
+        hover &&
+          "transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-green-200 hover:shadow-elevated",
         className,
       ]
         .filter(Boolean)
