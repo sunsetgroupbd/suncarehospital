@@ -192,25 +192,28 @@ export default function InvestmentLeadPopup() {
       aria-modal="true"
       aria-labelledby="lead-popup-title"
       style={{ zIndex: 999999 }}
-      className="fixed inset-0 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm overflow-y-auto overscroll-contain"
+      className="fixed inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-900/35 backdrop-blur-sm overflow-y-auto overscroll-contain"
     >
       {/* Backdrop click dismiss */}
       <div className="fixed inset-0 -z-10" onClick={handleClose} aria-hidden="true" />
 
-      <div className="relative w-full max-w-md sm:max-w-lg rounded-2xl bg-white border border-gray-200 shadow-elevated overflow-hidden my-auto">
+      <div className="relative w-full max-w-md sm:max-w-lg rounded-2xl bg-white border border-brand-green-100 shadow-2xl overflow-hidden my-auto">
+        {/* Top Accent Bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-brand-green-500 via-emerald-500 to-brand-green-600" />
+
         {/* Top Header */}
-        <div className="bg-[#0B2518] text-white px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-3">
+        <div className="bg-gradient-to-br from-brand-green-50/90 via-white to-emerald-50/50 px-5 py-4 sm:px-6 sm:py-5 border-b border-gray-100 flex items-start justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300 uppercase tracking-wider mb-1">
-              <RiShieldCheckFill className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-green-100/80 text-brand-green-800 text-[11px] font-semibold tracking-wide mb-2">
+              <RiShieldCheckFill className="w-3.5 h-3.5 text-brand-green-600" />
               <span>{SITE.shortName}</span>
             </div>
-            <h2 id="lead-popup-title" className="text-lg sm:text-xl font-bold leading-snug">
+            <h2 id="lead-popup-title" className="text-lg sm:text-xl font-bold text-ink-900 leading-snug">
               {isBn
                 ? "হাসপাতালের শেয়ার ও ব্রোশিওর অনুরোধ"
                 : "Request Share Package & Brochure"}
             </h2>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-ink-600 mt-1">
               {isBn
                 ? "আপনার তথ্য দিন — আমাদের প্রতিনিধি শীঘ্রই যোগাযোগ করবেন।"
                 : "Leave your details and our advisor will contact you with full details."}
@@ -219,7 +222,7 @@ export default function InvestmentLeadPopup() {
           <button
             type="button"
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors flex-shrink-0 cursor-pointer"
+            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-ink-600 hover:text-ink-900 transition-colors flex-shrink-0 cursor-pointer"
             aria-label="Close popup"
           >
             <RiCloseLine size={20} />
