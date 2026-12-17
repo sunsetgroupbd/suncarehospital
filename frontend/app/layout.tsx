@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { SITE, CONTACT, ADDRESS } from "@/lib/constants";
+import InvestmentLeadPopup from "@/components/ui/InvestmentLeadPopup";
 import { LanguageProvider } from "@/lib/LanguageContext";
 
 const inter = Inter({
@@ -268,6 +269,7 @@ export default function RootLayout({ children }: LayoutProps) {
       <body className="min-h-full flex flex-col antialiased bg-white text-ink-900 font-sans">
         <LanguageProvider>
           {children}
+          <InvestmentLeadPopup />
         </LanguageProvider>
       </body>
     </html>
